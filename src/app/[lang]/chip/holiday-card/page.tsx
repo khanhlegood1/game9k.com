@@ -17,6 +17,7 @@ export const generateMetadata = metadataFor((locale) => seoMetadata('chipHoliday
 export default function HolidayCardPage() {
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
+            <h1 className="sr-only">Thiệp Giáng sinh 3D của Chip</h1>
             <Navbar />
             <ChipTabs current="/chip/holiday-card" />
             <HolidayCardFrame />

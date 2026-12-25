@@ -51,7 +51,7 @@ export function HolidayCardFrame() {
                 <button
                     type="button"
                     onClick={() => setOpened(true)}
-                    className="relative inline-flex min-h-11 items-center rounded-full bg-[#f97316] px-6 font-semibold text-[#1e1b4b] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+                    className="relative inline-flex min-h-11 items-center rounded-full bg-color_accent px-6 font-semibold text-white dark:text-background transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                 >
                     Mở thiệp
                 </button>

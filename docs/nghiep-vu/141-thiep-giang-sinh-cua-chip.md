@@ -10,7 +10,7 @@ Không có SQL. Trang mới `/chip/holiday-card` là tab thứ sáu trong thanh 
 
 Thiệp là một app HTML độc lập trong `public/g/holiday-card/index.html` (đặt dưới `/g/` như các game của Game9K, nên khung trang được phép đóng khung ở `src/middleware.ts`). Trang `/chip/holiday-card` (`src/app/[lang]/chip/holiday-card/`) chỉ có Navbar, thanh tab của Chip, khung thiệp và Footer; khung cao theo chiều cao còn lại của màn hình.
 
-Ba cảnh: làng tuyết Giáng sinh, ao trượt băng dưới cực quang, sân thượng đón năm mới. Người làm thiệp chọn cảnh, viết lời chúc, lưu thiệp và bấm "Sao chép link" gửi cho từng người bạn. Người nhận mở link là vào thẳng cảnh thiệp của mình, không cần tài khoản.
+Ba cảnh: làng tuyết Giáng sinh, ao trượt băng dưới cực quang, sân thượng đón năm mới. Người làm thiệp chọn cảnh, chọn một lời chúc soạn sẵn (mục 5), lưu thiệp và bấm "Sao chép link" gửi cho từng người bạn. Người nhận mở link là vào thẳng cảnh thiệp của mình, không cần tài khoản.
 
 ## 2. Khác bản artefact Claude gốc ở chỗ nào
 
@@ -35,7 +35,19 @@ Như các game `/g/` khác, thiệp không gọi CDN:
 - Việt hoá nốt các chuỗi tiếng Anh còn sót ("Dear", gợi ý chạm, chữ trên bìa thiệp) và tạm chỉ mở bản tiếng Việt.
 - Bìa thiệp + nút "Mở thiệp" đứng trước khung: three.js (~1,9 MB) chỉ tải khi người chơi bấm, kể cả khi mở link của bạn bè.
 
-## 5. Test
+## 5. Vòng rà soát thứ hai (25/12/2026)
 
-- `tests/player/chip-holiday-card.test.ts`: dòng credit, không còn máy móc Claude, lưu thiệp bằng localStorage và link `#c.<token>`, không CDN và đủ file vendor/phông, trang có tab Chip và chuyển fragment vào khung, có mặt trong menu Chip, sitemap và SEO; vòng rà soát: không ô thêm ảnh, `unseal` không tin JSON, chỉ tiếng Việt, nút "Mở thiệp", Clarity loại trừ.
+Chủ dự án duyệt các sửa chữa này sau khi PR đầu gộp:
+
+- **Chỉ lời chúc soạn sẵn** (luật N9): bỏ ô viết chữ tự do; mỗi cảnh có 4 lời chúc mẫu để chọn. `unseal` chỉ chấp nhận lời chúc trong danh sách soạn sẵn — token chế mang chữ tự do bị thay bằng lời chúc mẫu đầu tiên của cảnh. Tên người gửi/người nhận được làm sạch (chỉ chữ, số, dấu cách tối đa 40 ký tự) và chữ ký không được là "Game9K" hay "Chip", nên không mạo danh được. Thiệp cũ có lời chúc tự do sẽ hiện lời chúc mẫu khi mở lại.
+- Nút đạt tối thiểu 44px trên điện thoại (luật 06): `.lnk`, `.btn.sm` và nút chọn lời chúc.
+- Ngày lưu thiệp hiện theo `vi-VN` ("25 thg 12", không còn "Dec 25"); gợi ý người nhận là "An", không phải "Ana".
+- Mẫu thiệp đổi "Họ nhà Chip" thành "Họ nhà Cún" (luật 03).
+- Nút "Mở thiệp" dùng màu chuẩn `bg-color_accent text-white dark:text-background`; trang ngoài có `h1` ẩn cho SEO.
+- Giấy phép OFL cho font ở luật 05 được chủ dự án duyệt riêng 25/12/2026 và ghi ngày trong `docs/quy-tac/README.md`.
+- "Chip" viết chữ Latin trong mô tả SEO tiếng Ả Rập, Hàn, Nga (luật P12), để test `chip-name` xanh.
+
+## 6. Test
+
+- `tests/player/chip-holiday-card.test.ts`: dòng credit, không còn máy móc Claude, lưu thiệp bằng localStorage và link `#c.<token>`, không CDN và đủ file vendor/phông, trang có tab Chip và chuyển fragment vào khung, có mặt trong menu Chip, sitemap và SEO; vòng rà soát: không ô thêm ảnh, `unseal` không tin JSON, chỉ tiếng Việt, nút "Mở thiệp", Clarity loại trừ; vòng hai gồm lời chúc soạn sẵn, nút 44px, ngày vi-VN, "Họ nhà Cún", `h1`, màu nút chuẩn và Chip chữ Latin ở SEO.
 - `tests/player/chip-menu.test.ts` và `tests/mobile/chip-menu.test.mjs`: sáu trang của Chip thay vì năm.

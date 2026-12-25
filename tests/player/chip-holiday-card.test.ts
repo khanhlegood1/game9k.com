@@ -116,3 +116,27 @@ test('review round: Vietnamese-only page, 3D behind the Mở thiệp button, Cla
     assert.equal(excludedPath('/chip/holiday-card'), true, 'Clarity never records a sealed card link');
     assert.deepEqual(Object.keys(languagePaths('/chip/holiday-card', ['vi'])), ['vi', 'x-default'], 'hreflang lists only the Vietnamese version');
 });
+
+test('second review round: ready-made greetings only, 44px targets, Vietnamese date and names', () => {
+    assert.doesNotMatch(card, /<textarea id="f-msg"/, 'no free-text message box (rule N9)');
+    assert.match(card, /const PRESET_MSGS = \{/);
+    assert.match(card, /ALL_PRESET_MSGS\.includes\(cand\)/, 'unseal accepts only a ready-made greeting, a crafted token cannot speak freely');
+    assert.match(card, /msg: presetMsgFor\(draft\.tpl, draft\.msg\)/, 'saving takes a ready-made greeting too');
+    assert.match(card, /safeFromName\(cleanName\(str\(raw\.from, 60\)\)\)/, 'a crafted signature cannot impersonate Game9K or Chip');
+    assert.match(card, /\.lnk\{[^}]*min-height:44px/, 'text links are 44px tall (rule 06)');
+    assert.match(card, /\.btn\.sm\{min-height:44px/, '"Sao chép link" is 44px tall');
+    assert.match(card, /toLocaleDateString\('vi-VN'/, 'the saved date is Vietnamese, not "Dec 25"');
+    assert.match(card, /placeholder="An"/);
+    assert.doesNotMatch(card, /Họ nhà Chip/);
+    assert.match(card, /label: 'Họ nhà Cún'/, 'the family\u2019s name in rule 03');
+    const frame = read('src/app/[lang]/chip/holiday-card/holiday-card-frame.tsx');
+    assert.match(frame, /bg-color_accent/, 'the primary button uses the house colour');
+    assert.match(frame, /text-white dark:text-background/);
+    assert.doesNotMatch(frame, /bg-\[#f97316\] px-6/);
+    const page = read('src/app/[lang]/chip/holiday-card/page.tsx');
+    assert.match(page, /<h1 className="sr-only">Thiệp Giáng sinh 3D của Chip<\/h1>/, 'the outer page has its h1');
+    assert.doesNotMatch(read('src/constants/i18n/ar.ts'), /تشيب/, 'P12: Chip stays Latin in Arabic');
+    assert.doesNotMatch(read('src/constants/i18n/ko.ts'), /칩의/, 'P12: Chip stays Latin in Korean');
+    assert.doesNotMatch(read('src/constants/i18n/ru.ts'), /Чипа/, 'P12: Chip stays Latin in Russian');
+    assert.match(read('docs/quy-tac/README.md'), /Cập nhật lần cuối: 25\/12\/2026/, 'the OFL line of rule 05 is dated where the rules are indexed');
+});

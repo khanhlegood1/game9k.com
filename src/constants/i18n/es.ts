@@ -6589,7 +6589,7 @@ const es: Catalogue = {
     "seo.chipHolidayCard.title":
         "La tarjeta de Navidad de Chip",
     "seo.chipHolidayCard.description":
-        "La tarjeta de Navidad 3D de Chip: elige una escena, escribe tu mensaje, crea la tarjeta y envía su enlace a un amigo. Él abre esa tarjeta exacta, sin cuenta.",
+        "La tarjeta de Navidad 3D de Chip: elige una escena, elige un mensaje ya preparado, crea la tarjeta y envía su enlace a un amigo. Él abre esa tarjeta exacta, sin cuenta.",
     "seo.news.title":
         "Artículos de Chip: guías y trucos de juegos",
     "seo.news.description":
