@@ -77,7 +77,7 @@ const APPROVED = new Set(
     webhooks contact holdings
     notebook coach saves
     mcp token revoke cancel authorize connect connections connector claude authorization server protected resource
-    wiki`.split(/\s+/).filter(Boolean),
+    wiki holiday`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

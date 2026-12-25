@@ -35,7 +35,10 @@ async function pageEntries(file: SitemapFile, now: Date): Promise<SitemapEntry[]
         const paths = [...SITEMAP_PAGES, ...EDU_SUBJECTS.map((s) => eduPath(s)), ...SEASONAL_EVENTS.map((e) => `/events/${e.slug}`), ...JAMS.map(jamPath), ...astro];
         // Bài Viết từ Chip: each article in the two languages it is written in, with its picture.
         const news = NEWS.map((n) => ({ loc: absoluteUrl(newsPath(n.slug)), lastmod: n.date.slice(0, 10), images: [absoluteUrl(newsCover(n))], only: NEWS_LOCALES }));
-        return [...paths.filter((p) => !isPrivatePath(p)).map((p): SitemapEntry => ({ loc: absoluteUrl(p) })), ...news, ...wikiSitemapEntries()];
+        // Thiệp Giáng sinh (doc 141): tạm chỉ bản tiếng Việt, như bài viết — các ngôn ngữ khác theo sau.
+        const pathsOnly = paths.filter((p) => p !== '/chip/holiday-card' && !isPrivatePath(p));
+        const holidayCard: SitemapEntry = { loc: absoluteUrl('/chip/holiday-card'), only: ['vi'] };
+        return [...pathsOnly.map((p): SitemapEntry => ({ loc: absoluteUrl(p) })), holidayCard, ...news, ...wikiSitemapEntries()];
     }
     const games = await indexableGames();
     if (file === 'categories') {

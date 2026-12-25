@@ -6586,6 +6586,12 @@ const vi = {
         "Chip Tuần Tra Tế Bào",
     "nav.chip.news":
         "Bài Viết từ Chip",
+    "nav.chip.holidayCard":
+        "Thiệp Giáng sinh",
+    "seo.chipHolidayCard.title":
+        "Thiệp Giáng sinh của Chip",
+    "seo.chipHolidayCard.description":
+        "Thiệp Giáng sinh 3D của Chip: chọn cảnh, viết lời chúc, làm thiệp và gửi link cho bạn bè. Người nhận mở đúng thiệp đó, không cần tài khoản.",
     "seo.news.title":
         "Bài Viết từ Chip: hướng dẫn và mẹo chơi game",
     "seo.news.description":

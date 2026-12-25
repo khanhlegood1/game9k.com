@@ -6584,6 +6584,12 @@ const ja: Catalogue = {
         "Chip の細胞パトロール",
     "nav.chip.news":
         "Chipの記事",
+    "nav.chip.holidayCard":
+        "クリスマスカード",
+    "seo.chipHolidayCard.title":
+        "Chipのクリスマスカード",
+    "seo.chipHolidayCard.description":
+        "Chipの3Dクリスマスカード：シーンを選んでメッセージを書き、カードを作って友だちにリンクを送りましょう。受け取った人はそのカードだけを開け、アカウントは不要です。",
     "seo.news.title":
         "Chipの記事：ゲームの遊び方とコツ",
     "seo.news.description":
