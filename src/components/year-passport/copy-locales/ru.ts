@@ -14,6 +14,8 @@ const ru: PassportCopy = {
         title: 'Игры года',
         most: 'Чаще всего',
         rounds: 'Раундов: {n}',
+        played: 'Сыграно',
+        latest: 'Последняя игра:',
         best: 'Мой личный рекорд: {n}',
         summary: 'Игр: {games} · раундов: {rounds} · дней с игрой: {days}',
         records: 'Побил свой рекорд: {n}',

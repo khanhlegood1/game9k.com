@@ -14,6 +14,8 @@ const ja: PassportCopy = {
         title: '今年のゲーム',
         most: 'いちばん遊んだゲーム',
         rounds: '{n} 回',
+        played: 'プレイ済み',
+        latest: '最近のプレイ：',
         best: '自分のベスト: {n}',
         summary: 'ゲーム {games} 本 · {rounds} 回 · 遊んだ日 {days} 日',
         records: '自分の記録を {n} 回こえた',

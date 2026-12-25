@@ -14,6 +14,8 @@ const ko: PassportCopy = {
         title: '올해의 게임',
         most: '가장 많이 한 게임',
         rounds: '{n}판',
+        played: '플레이함',
+        latest: '최근 플레이:',
         best: '나의 최고 기록: {n}',
         summary: '게임 {games}개 · {rounds}판 · 플레이한 날 {days}일',
         records: '내 기록을 {n}번 넘었어',

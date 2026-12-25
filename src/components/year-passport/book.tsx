@@ -136,7 +136,7 @@ function Games({ p, c, fmt }: PageProps) {
                 <span className="block text-[max(17px,5.8cqw)] font-bold leading-tight group-hover:underline">{first.title}</span>
             </Link>
             <p className="mt-[1cqw] text-[max(13px,3.9cqw)] tabular-nums">
-                {put(c.games.rounds, { n: fmt(first.rounds) })}
+                {first.rounds ? put(c.games.rounds, { n: fmt(first.rounds) }) : c.games.played}
                 {first.best ? <> · <strong>{put(c.games.best, { n: fmt(first.best) })}</strong></> : null}
             </p>
             {rest.length ? (
@@ -146,13 +146,19 @@ function Games({ p, c, fmt }: PageProps) {
                             <Link href={playPath(g.slug)} className="flex min-h-11 items-center gap-[3cqw] py-[1.5cqw] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C2410C]">
                                 <GameCover title={g.title} src={g.image} width={80} height={60} loading="lazy" decoding="async" className="h-[10cqw] w-[13cqw] flex-none rounded object-cover" />
                                 <span className="min-w-0 flex-1 truncate text-[max(14px,4.2cqw)] font-semibold">{g.title}</span>
-                                <span className="flex-none text-[max(12px,3.6cqw)] tabular-nums">{put(c.games.rounds, { n: fmt(g.rounds) })}</span>
+                                <span className="flex-none text-[max(12px,3.6cqw)] tabular-nums">{g.rounds ? put(c.games.rounds, { n: fmt(g.rounds) }) : c.games.played}</span>
                             </Link>
                         </li>
                     ))}
                 </ul>
             ) : null}
             <div className="mt-auto pt-[3cqw] text-[max(13px,3.8cqw)] leading-snug tabular-nums">
+                {p.latest ? (
+                    <Link href={playPath(p.latest.slug)} className="flex min-h-11 items-center gap-[2cqw] font-semibold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C2410C]">
+                        <span className="flex-none text-[#9A3412]">{c.games.latest}</span>
+                        <span className="min-w-0 truncate">{p.latest.title}</span>
+                    </Link>
+                ) : null}
                 <p>{put(c.games.summary, { games: fmt(p.gamesPlayed), rounds: fmt(p.rounds), days: fmt(p.daysPlayed) })}</p>
                 {p.records ? <p className="font-semibold text-[#C2410C]">{put(c.games.records, { n: fmt(p.records) })}</p> : null}
             </div>

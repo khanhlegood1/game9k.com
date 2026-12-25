@@ -115,6 +115,16 @@ test('numbers of the year only, dice and removed games never shown, records are 
     assert.deepEqual((await S.yearPassport(an.playerId, 2026, 10, NOW)).topGames.map((g) => g.slug), ['g9k-2048'], 'a ten-year-old reader does not see a 16+ game');
 });
 
+test('a game opened without a finished round still counts, and the last one is named', async () => {
+    const an = await account(1990);
+    await played(an, '2026-12-01', 'g9k-2048', 0, 5);
+    const p = await S.yearPassport(an.playerId, 2026, null, NOW);
+    assert.deepEqual([p.rounds, p.gamesPlayed, p.topGames.map((g) => g.slug)], [0, 1, ['g9k-2048']]);
+    assert.equal(p.latest, undefined, 'not on a passport others can read');
+    await db.query(`insert into "PlayerGameStat"("playerId", "gameSlug", "firstPlayedAt", "lastPlayedAt", "updatedAt") values ($1, 'g9k-2048', '2026-12-01', '2026-12-01', now())`, [an.playerId]);
+    assert.equal((await S.latestGame(an.playerId, 2026))?.slug, 'g9k-2048');
+});
+
 test('planets: my own ship by XP, a group’s ship since I joined, nothing after the year', async () => {
     const an = await account(1990);
     const g = await group('FRIENDS', an);

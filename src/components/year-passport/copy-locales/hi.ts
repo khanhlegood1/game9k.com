@@ -14,6 +14,8 @@ const hi: PassportCopy = {
         title: 'साल के गेम',
         most: 'सबसे ज़्यादा खेला',
         rounds: '{n} राउंड',
+        played: 'खेला',
+        latest: 'हाल ही में:',
         best: 'मेरा अपना रिकॉर्ड: {n}',
         summary: '{games} गेम · {rounds} राउंड · {days} दिन खेला',
         records: 'अपना ही रिकॉर्ड {n} बार तोड़ा',
