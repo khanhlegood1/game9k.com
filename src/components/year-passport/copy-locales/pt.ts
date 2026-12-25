@@ -14,6 +14,8 @@ const pt: PassportCopy = {
         title: 'Jogos do ano',
         most: 'Mais jogado',
         rounds: '{n} partidas',
+        played: 'Jogado',
+        latest: 'Último jogo:',
         best: 'Meu melhor: {n}',
         summary: '{games} jogos · {rounds} partidas · {days} dias jogados',
         records: 'Superei meu próprio recorde {n} vezes',

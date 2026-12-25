@@ -14,6 +14,8 @@ const ar: PassportCopy = {
         title: 'ألعاب السنة',
         most: 'الأكثر لعبًا',
         rounds: '{n} جولات',
+        played: 'لعبتها',
+        latest: 'آخر لعبة:',
         best: 'أفضل رقم لي: {n}',
         summary: '{games} ألعاب · {rounds} جولات · {days} أيام لعب',
         records: 'تجاوزت رقمي القياسي {n} مرات',

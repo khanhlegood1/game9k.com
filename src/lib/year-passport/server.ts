@@ -126,7 +126,7 @@ export async function yearPassport(playerId: string, year: number, viewerAge: nu
             const game = games.get(g.gameSlug);
             const rule = rules.get(g.gameSlug);
             // Only games that can be played today and may be promoted (luật A2: no dice games on show).
-            if (!game || !(g._sum.rounds ?? 0) || HOME_EXCLUDED.has(g.gameSlug) || rule?.shelf === 'HIDDEN' || rule?.shelf === 'REMOVED') return [];
+            if (!game || HOME_EXCLUDED.has(g.gameSlug) || rule?.shelf === 'HIDDEN' || rule?.shelf === 'REMOVED') return [];
             if (viewerAge !== null && minAge(game, rule?.ageRating) > viewerAge) return [];
             const best = rule?.scoreOrder === 'ASC' ? g._min.bestScore : g._max.bestScore;
             return [{ slug: g.gameSlug, title: game.title, image: cardImageUrl(game.image, 400), rounds: g._sum.rounds ?? 0, best: best === null ? null : Number(best) }];
@@ -158,8 +158,8 @@ export async function yearPassport(playerId: string, year: number, viewerAge: nu
         year,
         level,
         rounds: perGame.reduce((n, g) => n + (g._sum.rounds ?? 0), 0),
-        gamesPlayed: perGame.filter((g) => (g._sum.rounds ?? 0) > 0).length,
-        daysPlayed: new Set(active.filter(inYear)).size,
+        gamesPlayed: perGame.length,
+        daysPlayed: new Set([...active, ...days.map((d) => dayOf(d.day))].filter(inYear)).size,
         records,
         topGames,
         planets: journey.planets,
@@ -178,6 +178,26 @@ export async function yearPassport(playerId: string, year: number, viewerAge: nu
             total: ITEMS.length,
         },
     };
+}
+
+/** The holder's last game of the year. Their own page only: never put on a shared or group passport. */
+export async function latestGame(playerId: string, year: number): Promise<{ slug: string; title: string } | null> {
+    const [rows, games, hidden] = await Promise.all([
+        prisma.playerGameStat.findMany({
+            where: { playerId: { in: await idsOf(playerId) }, lastPlayedAt: { gte: new Date(`${year}-01-01T00:00:00+07:00`), lt: new Date(`${year + 1}-01-01T00:00:00+07:00`) } },
+            orderBy: { lastPlayedAt: 'desc' },
+            take: 20,
+            select: { gameSlug: true },
+        }),
+        gameLookup(),
+        prisma.gameCuration.findMany({ where: { shelf: { in: ['HIDDEN', 'REMOVED'] } }, select: { gameSlug: true } }),
+    ]);
+    const off = new Set(hidden.map((h) => h.gameSlug));
+    for (const { gameSlug } of rows) {
+        const game = games.get(gameSlug);
+        if (game && !HOME_EXCLUDED.has(gameSlug) && !off.has(gameSlug)) return { slug: gameSlug, title: game.title };
+    }
+    return null;
 }
 
 interface Holder {

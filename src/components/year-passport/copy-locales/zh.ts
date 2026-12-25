@@ -14,6 +14,8 @@ const zh: PassportCopy = {
         title: '年度游戏',
         most: '玩得最多',
         rounds: '{n} 局',
+        played: '已玩',
+        latest: '最近玩过：',
         best: '我自己的最佳：{n}',
         summary: '{games} 款游戏 · {rounds} 局 · 玩了 {days} 天',
         records: '{n} 次超越自己的纪录',

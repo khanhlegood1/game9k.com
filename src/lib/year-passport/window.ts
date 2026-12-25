@@ -89,6 +89,8 @@ export interface YearPassport {
     /** Times the holder beat their own record. */
     records: number;
     topGames: PassportGame[];
+    /** The last game played. Set on the holder's own passport only. */
+    latest?: { slug: string; title: string } | null;
     /** Hành trình stages completed (1..10), own ship or a group's. */
     planets: number[];
     challengeDays: number;

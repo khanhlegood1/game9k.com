@@ -91,3 +91,9 @@ Một migration: `20270215090000_player_passport`.
 - `tests/player/year-passport.test.ts`: số liệu, quyền xem trong nhóm, chặn dưới 18, không lộ định danh.
 - `tests/mobile/year-passport.test.mjs`: vuốt, tràn ngang, vùng chạm, không tự đăng.
 - `tools/db-test/player_passport.test.sql`: ràng buộc và RLS.
+
+## Cập nhật 25/12/2026
+
+- Game đã mở chơi được tính, dù chưa xong lượt nào (phần lớn game ngoài không báo kết thúc lượt).
+- Trang "Game của năm" của chủ hộ chiếu có dòng "Mới chơi"; hộ chiếu chia sẻ và trong nhóm không có.
+- Số liệu lấy từ database online; máy chỉ giữ hàng chờ để gửi lên.
