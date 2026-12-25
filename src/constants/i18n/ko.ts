@@ -6584,6 +6584,12 @@ const ko: Catalogue = {
         "Chip과 세포 순찰대",
     "nav.chip.news":
         "Chip의 글",
+    "nav.chip.holidayCard":
+        "크리스마스 카드",
+    "seo.chipHolidayCard.title":
+        "Chip의 크리스마스 카드",
+    "seo.chipHolidayCard.description":
+        "Chip의 3D 크리스마스 카드: 장면을 고르고 준비된 메시지를 골라 카드를 만든 뒤 친구에게 링크를 보내세요. 받는 사람은 그 카드만 열며 계정은 필요 없습니다.",
     "seo.news.title":
         "Chip의 글: 게임 가이드와 팁",
     "seo.news.description":

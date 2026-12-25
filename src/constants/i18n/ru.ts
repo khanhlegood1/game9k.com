@@ -6584,6 +6584,12 @@ const ru: Catalogue = {
         "Chip и клеточный патруль",
     "nav.chip.news":
         "Статьи Chip",
+    "nav.chip.holidayCard":
+        "Рождественская открытка",
+    "seo.chipHolidayCard.title":
+        "Рождественская открытка от Chip",
+    "seo.chipHolidayCard.description":
+        "3D-открытка Chip к Рождеству: выберите сцену, выберите готовое поздравление, создайте открытку и отправьте ссылку другу. Он откроет именно эту открытку, аккаунт не нужен.",
     "seo.news.title":
         "Статьи Chip: гайды и советы по играм",
     "seo.news.description":

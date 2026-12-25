@@ -6584,6 +6584,12 @@ const ar: Catalogue = {
         "Chip ودورية الخلايا",
     "nav.chip.news":
         "مقالات Chip",
+    "nav.chip.holidayCard":
+        "بطاقة عيد الميلاد",
+    "seo.chipHolidayCard.title":
+        "بطاقة عيد الميلاد من Chip",
+    "seo.chipHolidayCard.description":
+        "بطاقة عيد الميلاد ثلاثية الأبعاد من Chip: اختر مشهدًا واختر رسالة جاهزة وأنشئ البطاقة وأرسل رابطها إلى صديق. سيفتح تلك البطاقة بعينها دون الحاجة إلى حساب.",
     "seo.news.title":
         "مقالات Chip: أدلة ونصائح للألعاب",
     "seo.news.description":

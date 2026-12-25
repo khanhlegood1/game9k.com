@@ -6584,6 +6584,12 @@ const en: Catalogue = {
         "Chip and the Cell Patrol",
     "nav.chip.news":
         "News",
+    "nav.chip.holidayCard":
+        "Christmas card",
+    "seo.chipHolidayCard.title":
+        "Chip's Christmas card",
+    "seo.chipHolidayCard.description":
+        "Chip's 3D Christmas card: pick a scene, choose a ready-made greeting, make the card and send its link to a friend. They open exactly that card, no account needed.",
     "seo.news.title":
         "News: game guides and tips from Chip",
     "seo.news.description":

@@ -49,8 +49,10 @@ export const PAGES = [
     '/chip/garage',
     // Trạm 9KShip (doc 75): the room with nine tap spots, the next piece, the list.
     '/chip/station',
-    // Họ nhà Cún; the Chip tab bar sits on all five Chip pages (doc 61).
+    // Họ nhà Cún; the Chip tab bar sits on all six Chip pages (doc 61).
     '/chip/family',
+    // Thiệp Giáng sinh 3D của Chip (doc 141): the framed card app, no sideways scroll.
+    '/chip/holiday-card',
     // Bài Viết từ Chip (doc 94): the list and one article.
     '/news',
     '/news/molecule-lab-guide',

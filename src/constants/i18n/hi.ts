@@ -6584,6 +6584,12 @@ const hi: Catalogue = {
         "Chip और कोशिका गश्ती दल",
     "nav.chip.news":
         "Chip के लेख",
+    "nav.chip.holidayCard":
+        "क्रिसमस कार्ड",
+    "seo.chipHolidayCard.title":
+        "Chip का क्रिसमस कार्ड",
+    "seo.chipHolidayCard.description":
+        "Chip का 3D क्रिसमस कार्ड: एक दृश्य चुनें, तैयार शुभकामना चुनें, कार्ड बनाएँ और किसी दोस्त को उसका लिंक भेजें। वह ठीक वही कार्ड खोलता है, खाता नहीं चाहिए।",
     "seo.news.title":
         "Chip के लेख: गेम गाइड और टिप्स",
     "seo.news.description":

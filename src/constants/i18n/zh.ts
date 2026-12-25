@@ -6584,6 +6584,12 @@ const zh: Catalogue = {
         "Chip 细胞巡逻队",
     "nav.chip.news":
         "Chip 的文章",
+    "nav.chip.holidayCard":
+        "圣诞贺卡",
+    "seo.chipHolidayCard.title":
+        "Chip 的圣诞贺卡",
+    "seo.chipHolidayCard.description":
+        "Chip 的 3D 圣诞卡：挑选场景、选择现成的祝福、制作贺卡，并把链接发给朋友。对方打开的就是这张卡，无需账号。",
     "seo.news.title":
         "Chip 的文章：游戏攻略与技巧",
     "seo.news.description":
