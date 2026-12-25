@@ -6584,6 +6584,12 @@ const es: Catalogue = {
         "Chip y la patrulla celular",
     "nav.chip.news":
         "Artículos de Chip",
+    "nav.chip.holidayCard":
+        "Tarjeta de Navidad",
+    "seo.chipHolidayCard.title":
+        "La tarjeta de Navidad de Chip",
+    "seo.chipHolidayCard.description":
+        "La tarjeta de Navidad 3D de Chip: elige una escena, escribe tu mensaje, crea la tarjeta y envía su enlace a un amigo. Él abre esa tarjeta exacta, sin cuenta.",
     "seo.news.title":
         "Artículos de Chip: guías y trucos de juegos",
     "seo.news.description":

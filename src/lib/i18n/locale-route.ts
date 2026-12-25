@@ -35,6 +35,15 @@ export interface LocaleRequest {
     document?: boolean;
 }
 
+/**
+ * Pages that exist in Vietnamese only for now: every other language's
+ * address is sent to the Vietnamese one (308, query kept; a fragment such as
+ * a friend's card link rides along in the browser). Today: the holiday card
+ * (docs/nghiep-vu/141), whose words are Vietnamese until it is translated.
+ * As with the `/vi/...` rule below, this is a hard redirect before anything streams.
+ */
+const VIETNAMESE_ONLY = ['/chip/holiday-card'];
+
 export function localeAction({ pathname, search, chosen, redirected, bot, document }: LocaleRequest): LocaleAction {
     // Next's own addresses (/_next/…, the dev overlay) and anything without a language version.
     if (pathname.startsWith('/_') || !isLocalizablePath(pathname)) return { type: 'next', locale: null, path: pathname };
@@ -44,6 +53,8 @@ export function localeAction({ pathname, search, chosen, redirected, bot, docume
         // preview crawler may not follow a redirect to a picture.
         if (split.locale === defaultLocale && split.path.endsWith('/opengraph-image')) return { type: 'next', locale: defaultLocale, path: split.path };
         if (split.locale === defaultLocale) return { type: 'redirect', status: 308, to: `${split.path}${search}`, once: false };
+        const bare = split.path.endsWith('/') ? split.path.slice(0, -1) : split.path;
+        if (VIETNAMESE_ONLY.includes(bare)) return { type: 'redirect', status: 308, to: `${split.path}${search}`, once: false };
         return { type: 'next', locale: split.locale, path: split.path };
     }
     if (document && !bot && !redirected && isLocaleCode(chosen) && chosen !== defaultLocale) {

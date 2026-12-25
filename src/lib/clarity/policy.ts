@@ -45,9 +45,10 @@ export function serializeConsent(choice: ConsentChoice, now: number = Date.now()
 /**
  * Pages Clarity never runs on, and where it is never offered: parents and
  * family (children), sign-in, admin, studio and expert tools (studio data),
- * account settings, own games and the API.
+ * account settings, own games and the API. The holiday-card page is also out:
+ * a friend's sealed card travels in its link there, so nothing about it is recorded.
  */
-const EXCLUDED = ['/parents', '/family', '/auth', '/admin', '/studio', '/expert', '/user/settings', '/g', '/api', '/test-security'];
+const EXCLUDED = ['/parents', '/family', '/auth', '/admin', '/studio', '/expert', '/user/settings', '/g', '/api', '/test-security', '/chip/holiday-card'];
 
 export function excludedPath(pathname: string | null | undefined): boolean {
     if (!pathname) return true;

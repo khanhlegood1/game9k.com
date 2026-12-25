@@ -30,6 +30,8 @@ Nhánh `claude/chip-menu`. Không có SQL. Không có trang mới, không có đ
 
 **Cập nhật 23/12/2026** (tài liệu 94, chờ duyệt): thêm link **Bài Viết từ Chip** 📰 (`/news`) sau Họ nhà Cún. Menu có tám mục; thanh tab trên `/chip/*` không đổi.
 
+**Cập nhật 25/12/2026** (tài liệu 141): thêm trang **Thiệp Giáng sinh** 🎄 (`/chip/holiday-card`) sau Họ nhà Cún. Menu có chín mục; thanh tab trên `/chip/*` có sáu trang.
+
 Không đưa vào menu:
 
 - **Chip hoa tiêu** (49): chỉ hiện trên thẻ kết quả giữa các ván (luật P15), không có chỗ để mở từ menu.

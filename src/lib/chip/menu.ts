@@ -1,6 +1,7 @@
 /**
  * Chip's menu (chủ dự án 20/12/2026, docs/nghiep-vu/61-menu-cua-chip.md): his
- * five pages (the station since 22/12/2026, doc 75), in the order of the tab bar on /chip/*, then two features that
+ * six pages (the station since 22/12/2026, doc 75; the Christmas card since
+ * 25/12/2026, doc 141), in the order of the tab bar on /chip/*, then two features that
  * open where the player already is instead of a page of their own.
  *
  * Pure data, no React. Only the lazy menu (src/components/navbar/chip-menu.tsx)
@@ -13,6 +14,7 @@ export const CHIP_PAGES = [
     { href: '/chip/garage', label: 'nav.chip.garage', icon: '🔧' },
     { href: '/chip/station', label: 'nav.chip.station', icon: '🚀' },
     { href: '/chip/family', label: 'nav.chip.family', icon: '🌳' },
+    { href: '/chip/holiday-card', label: 'nav.chip.holidayCard', icon: '🎄' },
 ] as const;
 
 export type ChipPageHref = (typeof CHIP_PAGES)[number]['href'];

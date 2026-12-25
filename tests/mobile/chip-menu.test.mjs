@@ -29,7 +29,7 @@ async function newPage(browser, viewport) {
 const go = (page, path) => page.goto(BASE + path, { waitUntil: 'networkidle', timeout: 60_000 });
 const noSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 const focused = (page) => page.evaluate(() => document.activeElement?.getAttribute('data-chip-menu') ?? document.activeElement?.getAttribute('data-testid'));
-const ENTRIES = ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/news', 'ask', 'ship'];
+const ENTRIES = ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/chip/holiday-card', '/news', 'ask', 'ship'];
 
 for (const engine of ENGINES) {
     describe(`Menu của Chip · ${engine}`, () => {
@@ -108,12 +108,12 @@ for (const engine of ENGINES) {
         test('1440: on every /chip/* page "Chip" is current, the page entry and its tab too', async () => {
             const { context, page, errors } = await newPage(browser, LAPTOP);
             try {
-                for (const path of ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family']) {
+                for (const path of ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/chip/holiday-card']) {
                     await go(page, path);
                     const chip = page.getByTestId('nav-chip');
                     assert.equal(await chip.getAttribute('aria-current'), 'page', path);
                     const tabs = page.getByRole('navigation', { name: 'Các trang của Chip' });
-                    assert.equal(await tabs.getByRole('link').count(), 5, path);
+                    assert.equal(await tabs.getByRole('link').count(), 6, path);
                     assert.equal(await tabs.locator('[aria-current=page]').getAttribute('href'), path);
                     await chip.click();
                     const current = page.getByRole('menu').locator('[aria-current=page]');
