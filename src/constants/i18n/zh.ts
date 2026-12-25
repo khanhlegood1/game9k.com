@@ -6560,6 +6560,8 @@ const zh: Catalogue = {
         "玩家之选",
     "jam.award.judges":
         "评委之选",
+    "owngame.g9k-animal-cell.title":
+        "Chip Slices a Cell",
     "owngame.g9k-leaf-cell.title":
         "Chip 探访叶片细胞",
     "owngame.g9k-nerve-path.title":

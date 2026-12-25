@@ -6560,6 +6560,8 @@ const fr: Catalogue = {
         "Choix des joueurs",
     "jam.award.judges":
         "Choix du jury",
+    "owngame.g9k-animal-cell.title":
+        "Chip Slices a Cell",
     "owngame.g9k-leaf-cell.title":
         "Chip visite une cellule de feuille",
     "owngame.g9k-nerve-path.title":

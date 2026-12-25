@@ -143,6 +143,12 @@
         "fps": 15,
         "slow": 61
     },
+    "g9k-animal-cell": {
+        "kb": 47,
+        "webgl": true,
+        "fps": 2,
+        "slow": 90
+    },
     "g9k-leaf-cell": {
         "kb": 127,
         "webgl": false,
@@ -305,12 +311,6 @@
         "fps": 46,
         "slow": 5
     },
-    "g9k-color-lab": {
-        "kb": 97,
-        "webgl": false,
-        "fps": 57,
-        "slow": 1
-    },
     "g9k-chip-spine-disc": {
         "kb": 110,
         "webgl": false,
@@ -340,6 +340,12 @@
         "webgl": false,
         "fps": 49,
         "slow": 0
+    },
+    "g9k-color-lab": {
+        "kb": 97,
+        "webgl": false,
+        "fps": 57,
+        "slow": 1
     },
     "g9k-green-village": {
         "kb": 115,
