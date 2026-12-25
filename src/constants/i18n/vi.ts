@@ -6562,6 +6562,8 @@ const vi = {
         "Người chơi chọn",
     "jam.award.judges":
         "Giám khảo chọn",
+    "owngame.g9k-animal-cell.title":
+        "Chip Cắt Lát Tế Bào",
     "owngame.g9k-leaf-cell.title":
         "Chip Thăm Tế Bào Lá",
     "owngame.g9k-nerve-path.title":
