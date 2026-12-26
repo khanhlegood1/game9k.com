@@ -122,11 +122,11 @@ function useTodayRank(gameSlug: string | undefined, score: number | null): { ran
 export function ResultCard(props: ResultCardProps) {
     const { t, locale } = useLanguage();
     const { result } = props;
-    const playAgainRef = useRef<HTMLButtonElement>(null);
+    const continueRef = useRef<HTMLButtonElement>(null);
     const fmt = (n: number) => n.toLocaleString(locale);
 
     useEffect(() => {
-        playAgainRef.current?.focus();
+        continueRef.current?.focus();
     }, []);
 
     const { onClose } = props;
@@ -298,20 +298,20 @@ export function ResultCard(props: ResultCardProps) {
 
                 <div className={`${big ? 'mt-6' : 'mt-4'} flex flex-col gap-2`}>
                     <button
+                        ref={continueRef}
                         type="button"
                         data-testid="result-continue"
                         onClick={props.onClose}
-                        className="w-full rounded-xl border border-border_detail px-4 py-2.5 font-semibold text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                        className="w-full rounded-xl bg-color_success px-4 py-3 text-lg font-bold text-white dark:text-background transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
                     >
                         {t('result.continue')}
                     </button>
                     <button
-                        ref={playAgainRef}
                         type="button"
                         data-testid="result-play-again"
                         aria-describedby={early?.kind === 'record' ? NAVI_LINE_ID : undefined}
                         onClick={props.onPlayAgain}
-                        className="w-full rounded-xl bg-color_accent px-4 py-3 text-lg font-bold text-white dark:text-background transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                        className="w-full rounded-xl border border-border_detail px-4 py-2.5 font-semibold text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
                     >
                         {t('result.playAgain')}
                     </button>
