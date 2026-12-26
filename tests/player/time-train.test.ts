@@ -6,6 +6,7 @@ import { gzipSync } from 'node:zlib';
 import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames } from '../../src/data/own-games';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
+import { EDUCATION_GAMES } from '../../src/data/education';
 
 // Đoàn Tàu Thời Gian: thứ tự toa, chuyến của ngày, điểm và nguồn của từng năm. docs/nghiep-vu/110-doan-tau-thoi-gian.md
 const read = (f: string) => readFileSync(f, 'utf8');
@@ -35,7 +36,7 @@ test('the game is in the catalogue with its files, cover, skill and curation row
     for (const f of [...FILES, DIR + 'chip.svg', DOC, SOURCES, 'public/g/covers/time-train.png', 'public/g/covers/time-train.webp', 'public/g/covers/time-train-320.webp']) assert.ok(existsSync(f), f);
     assert.ok(statSync('public/g/covers/time-train.png').size < 80_000, 'cover too heavy for a card');
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['LOGIC', 'MEMORY']); assert.ok(OWN_GAME_PLAY[ID].controls.includes('touch'));
-    assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(ID), false);
+    assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(ID), false); assert.ok(EDUCATION_GAMES.history.includes(ID));
     assert.match(read('prisma/migrations/20261223172000_own_game_time_train/migration.sql'), /\('g9k-time-train', 'SHELF', 'ALL', 'LOGIC', 'MEMORY', 'DESC', true\)/);
 });
 

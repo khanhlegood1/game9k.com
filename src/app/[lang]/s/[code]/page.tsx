@@ -76,5 +76,5 @@ export default async function SharePage({ params }: PageProps) {
     const moment = link?.kind === 'ASTRO' ? await momentOf(link.score).catch(() => null) : null;
     const idea = link?.kind === 'IDEA' ? await sharedIdea(link.score) : null;
     const target = moment ? `/events/sky/${moment.event.id}` : (idea?.href ?? shareTarget(link));
-    return <ShareLanding code={code} known={Boolean(link)} target={target} gameTitle={idea?.game ?? copy.gameTitle} journey={link?.kind === 'JOURNEY' || link?.kind === 'ASTRO' || link?.kind === 'ORBIT' || link?.kind === 'SEASON'} />;
+    return <ShareLanding code={code} known={Boolean(link)} target={target} gameTitle={copy.wiki ? copy.title : (idea?.game ?? copy.gameTitle)} journey={link?.kind === 'JOURNEY' || link?.kind === 'ASTRO' || link?.kind === 'ORBIT' || link?.kind === 'SEASON'} />;
 }

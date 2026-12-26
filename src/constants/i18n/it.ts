@@ -6910,6 +6910,8 @@ const it: Catalogue = {
         "Riprova",
     "passport.menuSoon":
         "Apre il {date}",
+    "edu.subject.history":
+        "Storia",
 };
 
 export default it;

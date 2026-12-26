@@ -6910,6 +6910,8 @@ const hi: Catalogue = {
         "फिर कोशिश करें",
     "passport.menuSoon":
         "{date} को खुलेगा",
+    "edu.subject.history":
+        "इतिहास",
 };
 
 export default hi;

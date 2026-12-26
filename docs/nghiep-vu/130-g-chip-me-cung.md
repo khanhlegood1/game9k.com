@@ -6,6 +6,7 @@ Lập ngày 24/12/2026. Trạng thái: **đã làm xong bản đầu, chờ ch�
 | --- | --- |
 | Mã game | `g9k-tide-maze`, chơi ở `/play/g9k-tide-maze`, tệp ở `public/g/tide-maze/` |
 | Kỹ năng | LOGIC, phụ REFLEX |
+| Môn | Sinh học — hệ sinh thái rừng ngập mặn, thủy triều và các loài |
 | Mã và hình | Viết mới, vẽ mới bằng code. Mặt Chip là hình có sẵn. Không thư viện. Font SIL OFL 1.1. Tiếng tự tạo bằng WebAudio |
 
 Mục 1 và 2 là phần chấm điểm trước khi làm. Nguồn kiến thức: [130b](130b-nguon-chip-va-con-nuoc.md).

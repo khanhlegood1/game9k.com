@@ -6910,6 +6910,8 @@ const zh: Catalogue = {
         "重试",
     "passport.menuSoon":
         "{date} 开放",
+    "edu.subject.history":
+        "历史",
 };
 
 export default zh;

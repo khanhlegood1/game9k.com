@@ -17,8 +17,9 @@ import { ideaById } from '@/src/lib/game-voice/db';
 import { shareableRun } from '@/src/lib/astro/orbit-lab-server';
 import { recapStaysPrivate } from '@/src/lib/recap/server';
 import { shareablePassport } from '@/src/lib/year-passport/server';
+import { wikiSharePage } from '@/src/lib/wiki/pages';
 
-export const SHARE_KINDS = ['GAME', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN', 'JOURNEY', 'ASTRO', 'ORBIT', 'SEASON', 'IDEA', 'PASSPORT'] as const;
+export const SHARE_KINDS = ['GAME', 'WIKI', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN', 'JOURNEY', 'ASTRO', 'ORBIT', 'SEASON', 'IDEA', 'PASSPORT'] as const;
 export const SHARE_CHANNELS = ['zalo', 'messenger', 'facebook', 'tiktok', 'copy', 'native', 'qr'] as const;
 export type ShareKind = (typeof SHARE_KINDS)[number];
 export type ShareChannel = (typeof SHARE_CHANNELS)[number];
@@ -32,7 +33,7 @@ export const NEW_VISITOR_MS = 10 * 60_000;
 /** Shown for guests, and for accounts without a self-chosen username (never the real name). */
 export const DEFAULT_NICKNAME = null;
 
-export type ShareError = 'share.taken' | 'share.too_many' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.recap_minor' | 'share.journey_stage' | 'share.astro_moment' | 'share.orbit_run' | 'share.season_chapter' | 'share.game_idea' | 'share.news_article' | 'share.passport';
+export type ShareError = 'share.taken' | 'share.too_many' | 'share.score_unverified' | 'share.game_required' | 'share.wiki' | 'share.recap_year' | 'share.recap_minor' | 'share.journey_stage' | 'share.astro_moment' | 'share.orbit_run' | 'share.season_chapter' | 'share.game_idea' | 'share.news_article' | 'share.passport';
 
 export interface ShareInput {
     code: string;
@@ -54,6 +55,12 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
     const recent = await prisma.shareLink.count({ where: { creatorPlayerId: playerId, createdAt: { gt: new Date(Date.now() - SHARE_LIMIT_MS) } } });
     if (recent >= SHARE_LIMIT) return { ok: false, error: 'share.too_many' };
     if ((input.kind === 'CHALLENGE' || input.kind === 'RESULT') && !input.gameSlug) return { ok: false, error: 'share.game_required' };
+    // A Wiki game link names only its game. NEWS keeps GAME + score; WIKI has
+    // no score, so the two kinds can never be confused by a crafted request.
+    if (input.kind === 'WIKI') {
+        if (!input.gameSlug) return { ok: false, error: 'share.game_required' };
+        if (input.score !== undefined || !wikiSharePage(input.gameSlug)) return { ok: false, error: 'share.wiki' };
+    }
     // Bài Viết từ Chip: a GAME link with a number is an article's (src/lib/news/articles.ts), of that same game.
     if (input.kind === 'GAME' && input.score !== undefined) {
         const news = sharedNews({ kind: 'GAME', score: input.score });

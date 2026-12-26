@@ -47,7 +47,7 @@ Bản tiếng Anh thêm `/en` ở đầu. Địa chỉ viết bằng tiếng Anh
 - Người lớn đã đăng nhập gửi đề xuất sửa; đội Game9K duyệt rồi mới hiện.
 - Mỗi trang có bảng lịch sử: ai sửa, sửa gì, ngày nào.
 
-Giai đoạn 2 cần database. Giai đoạn 1 không có migration, không đụng Supabase.
+Giai đoạn 2 cần database. Nội dung Wiki giai đoạn 1 không có migration, không đụng Supabase; phần chia sẻ link ở mục 10 có một migration riêng cho loại `ShareLink.kind`.
 
 ## 4. Luật nội dung
 
@@ -77,6 +77,8 @@ Luật gốc: [02 · Nội dung an toàn](../quy-tac/02-noi-dung-an-toan.md). Ri
 | Liên kết trong bài | Trang của mình viết `/wiki/space/moon`, không ghi ngôn ngữ. Trang ngoài viết đủ `https://` |
 | `gameIds` | `id` trong `src/data/own-games.ts` (ví dụ `g9k-xe-ui-tuyet`), không phải tên trên địa chỉ |
 | `related` | `danh-mục/slug` của trang **đã có**. Trang đang nằm ở nhánh khác thì chờ gộp rồi mới thêm |
+
+Trong bảng có cột `Game` và `Lý do` (bản Anh: `Game` và `Reason`), cột giữa dùng liên kết Markdown `[Chơi ngay](/play/<id>)` hoặc `[Play now](/play/<id>)`. Renderer vẽ các liên kết `/play/...` trong bảng thành nút; không viết HTML vào nội dung trang.
 
 ## 6. Hộp thông tin
 
@@ -109,3 +111,9 @@ Phiên nội dung được thay bằng bản đầy đủ: `games/time-train`, `
 | Thư viện | ![Thư viện Wiki trên laptop](anh/wiki/library-1440.webp) | [Ảnh cả trang](anh/wiki/library-390.webp) |
 | Chip giải thích | ![Thẻ cạnh chữ](anh/wiki/chip-explains-1440.webp) | ![Tấm trượt từ dưới lên](anh/wiki/chip-explains-390.webp) |
 | Trang game | ![Trang game trên laptop](anh/wiki/game-1440x900.webp) | [Ảnh cả trang](anh/wiki/game-390.webp) |
+
+## 10. Chia sẻ trang game
+
+Chỉ trang có `category: 'games'` có hàng chia sẻ ở đầu và cuối bài (`wiki-top`, `wiki-end`), dùng lại `ShareRow` và bảng chia sẻ của Bài Viết từ Chip. Các khoa khác không thêm nút.
+
+Link chia sẻ Wiki dùng loại `WIKI` với `gameSlug` của game và **không dùng `score`**. Máy chủ suy ra trang từ game (`wikiSharePage`; chỉ nhận khi game có đúng một trang, test giữ một trang cho mỗi game), nên `/s/<mã>` mở đúng `/wiki/games/<slug>`, không mở bài News hay trang chơi thay thế. `fallbackPath` trỏ về trang wiki khi máy chưa lưu được link. Ba lời giới thiệu soạn sẵn nằm ở `src/lib/wiki/intros.ts`, lấy tiêu đề và tóm tắt của chính trang; sự kiện mẫu ghi `kind: 'WIKI'` để không lẫn vào số liệu mẫu của bài News.

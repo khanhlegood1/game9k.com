@@ -7,6 +7,7 @@ import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames } from 
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { findWiki } from '../../src/lib/wiki/pages';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
+import { EDUCATION_GAMES } from '../../src/data/education';
 
 // Chip tập gọi tên gia phả 18 đời: tên từng đời, câu hỏi, điểm, bản lưu và 12 ngôn ngữ. docs/nghiep-vu/119-chip-family-tree-18.md
 const read = (f: string) => readFileSync(f, 'utf8');
@@ -35,6 +36,7 @@ test('the game is in the catalogue with the name the owner gave it, its files, c
     for (const f of [...FILES, DIR + 'chip.svg', 'docs/nghiep-vu/119-chip-family-tree-18.md', 'public/g/covers/chip-family-tree-18.webp', 'public/g/covers/chip-family-tree-18-320.webp']) assert.ok(existsSync(f), f);
     assert.ok(statSync('public/g/covers/chip-family-tree-18.png').size < 80_000, 'cover too heavy for a card');
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['MEMORY', 'LOGIC']); assert.ok(OWN_GAME_PLAY[ID].controls.includes('touch')); assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(ID), false);
+    assert.ok(EDUCATION_GAMES.history.includes(ID)); assert.ok(EDUCATION_GAMES.history.includes('g9k-time-train'), 'history has its two games');
     assert.match(read('prisma/migrations/20270129090000_own_game_chip_family_tree_18/migration.sql'), /\('g9k-chip-family-tree-18', 'SHELF', 'ALL', 'MEMORY', 'LOGIC', 'DESC', true\)/);
 });
 

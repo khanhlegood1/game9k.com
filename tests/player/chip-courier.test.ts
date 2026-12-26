@@ -46,9 +46,13 @@ test('the built game is self-contained: no CDN, no outside request, fonts on the
         assert.doesNotMatch(text, /\bfetch\(|XMLHttpRequest|new WebSocket|sendBeacon/, f);
         assert.doesNotMatch(text, /generativelanguage|@google\/genai|GEMINI_API_KEY/, f);
     }
-    const fonts = readdirSync(`${OUT}/fonts`);
-    assert.ok(fonts.length > 0 && fonts.every((f) => f.endsWith('.woff2')), fonts.join(', '));
+    const shipped = readdirSync(`${OUT}/fonts`), fonts = shipped.filter((f) => f.endsWith('.woff2'));
+    assert.equal(fonts.length, 6, shipped.join(', '));
     assert.ok(fonts.some((f) => f.includes('vietnamese')), 'Vietnamese letters have their own font subset');
+    const fontLicense = readFileSync(`${OUT}/fonts/licenses.txt`, 'utf8');
+    assert.match(fontLicense, /Baloo 2 Project Authors/); assert.match(fontLicense, /Plus Jakarta Sans Project Authors/);
+    assert.equal(fontLicense.match(/SIL OPEN FONT LICENSE Version 1\.1/g)?.length, 2);
+    assert.equal(readFileSync('games/chip-courier/public/fonts/licenses.txt', 'utf8'), fontLicense, 'the build input keeps the font license');
 });
 
 test('no lucky spin, no coins, no Poko, Chip is always "Chip"', () => {

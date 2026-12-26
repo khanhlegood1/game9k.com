@@ -6910,6 +6910,8 @@ const ja: Catalogue = {
         "もう一度",
     "passport.menuSoon":
         "{date} に公開",
+    "edu.subject.history":
+        "歴史",
 };
 
 export default ja;

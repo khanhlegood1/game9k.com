@@ -5,7 +5,7 @@
  * (own games: their documents; the others: title and publisher's description, read on 23/12/2026).
  * Studio games whose curation says MATH join "math" by themselves (src/lib/shelves/education.ts).
  */
-export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'physics', 'math', 'music', 'language', 'geography', 'computing'] as const;
+export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'physics', 'math', 'music', 'language', 'geography', 'history', 'computing'] as const;
 export type EduSubject = (typeof EDU_SUBJECTS)[number];
 
 export const isEduSubject = (value: string): value is EduSubject => (EDU_SUBJECTS as readonly string[]).includes(value);
@@ -14,8 +14,8 @@ export const isEduSubject = (value: string): value is EduSubject => (EDU_SUBJECT
 export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = {
     health: ['g9k-chip-runner', 'g9k-heart-beat', 'g9k-meal-journey', 'g9k-immune-team', 'g9k-organ-tank', 'g9k-cell-patrol', 'g9k-nerve-path', 'g9k-chip-spine-disc'],
     chemistry: ['g9k-molecule-lab', 'g9k-carbon-chain'],
-    // Animal and plant cells, a pond's microbes, how a protein chain folds (HP model), and telling animals apart.
-    biology: ['g9k-animal-cell', 'g9k-leaf-cell', 'g9k-pea-garden', 'g9k-rice-breeder', 'g9k-rice-field', 'g9k-pond-drop', 'g9k-gap-chuoi', 'g9k-animal-guess', 'g9k-chip-spot-the-mistake', 'g9k-chip-garden-design', 'g9k-chip-zoo'],
+    // Animal and plant cells, a pond's microbes, how a protein chain folds (HP model), mangrove ecology, and telling animals apart.
+    biology: ['g9k-animal-cell', 'g9k-leaf-cell', 'g9k-pea-garden', 'g9k-rice-breeder', 'g9k-rice-field', 'g9k-pond-drop', 'g9k-tide-maze', 'g9k-gap-chuoi', 'g9k-animal-guess', 'g9k-chip-spot-the-mistake', 'g9k-chip-garden-design', 'g9k-chip-zoo'],
     // Forces in a bridge, electric power for a city, mixing light and ink, and what holds a very tall tower.
     physics: ['g9k-bridge-builder', 'g9k-light-city', 'g9k-color-lab', 'g9k-orbit-launch', 'g9k-chip-tallest-tower'],
     math: [
@@ -28,6 +28,8 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     language: ['g9k-english-hunt', 'my-100-first-words', 'picturewords', 'bee-english'],
     // Real places, climates and animals on a world map (doc 106); how a village shapes its shade, air and traffic (doc 131); flags of countries.
     geography: ['g9k-earth-pin', 'g9k-green-village', 'kobadoo-flags', 'flags-maniac'],
+    // Real dates on a train (doc 110), and family relationships, regional names and characters (doc 119).
+    history: ['g9k-time-train', 'g9k-chip-family-tree-18'],
     // Writing programs, and how a computer finds the shortest way (the notebook of the river game).
     computing: ['g9k-command-car', 'g9k-river-detective'],
 };

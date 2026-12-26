@@ -187,6 +187,47 @@ for (const engine of ENGINES) {
     });
 }
 
+for (const engine of ENGINES) {
+    test(`${engine}: game Wiki shares the wiki page at both ends, with ready-made introductions`, async () => {
+        const browser = await launch(engine);
+        try {
+            const { page, context, errors } = await phonePage(browser, PHONES[1]);
+            const sent = [];
+            await page.route('**/api/player/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+            await page.route('**/api/player/me', (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{}' }));
+            await page.route('**/api/share', (r) => {
+                sent.push(r.request().postDataJSON());
+                return r.fulfill({ status: 201, contentType: 'application/json', body: '{}' });
+            });
+            await open(page, GAME_PAGE);
+            const rows = page.getByTestId('news-share');
+            assert.equal(await rows.count(), 2, 'one row at the top and one at the end');
+            const top = await rows.first().boundingBox();
+            const end = await rows.last().boundingBox();
+            assert.ok(top.y < end.y, 'the second row is at the end');
+            const row = rows.first();
+            await row.locator('[data-share=copy]').click();
+            await row.getByRole('status').waitFor({ timeout: 10_000 });
+            assert.equal(sent.length, 1);
+            assert.deepEqual([sent[0].kind, sent[0].gameSlug, sent[0].score], ['WIKI', 'g9k-time-train', undefined]);
+            await row.locator('[data-share=intros]').click();
+            const sheet = page.getByRole('dialog');
+            await sheet.waitFor();
+            const intros = sheet.getByTestId('share-intros');
+            await intros.waitFor();
+            assert.equal(await intros.locator('[data-intro]').count(), 3);
+            await page.keyboard.press('Escape');
+            await sheet.waitFor({ state: 'detached' });
+            await open(page, '/wiki/space/moon');
+            assert.equal(await page.getByTestId('news-share').count(), 0, 'other Wiki sections do not get game sharing');
+            assert.deepEqual(real(errors), []);
+            await context.close();
+        } finally {
+            await browser.close();
+        }
+    });
+}
+
 test('laptop: the facts stand open in the side column; "Trang ngẫu nhiên" opens a wiki page', async () => {
     const browser = await launch(ENGINES[0]);
     try {

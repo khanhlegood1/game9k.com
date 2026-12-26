@@ -20,9 +20,9 @@ export interface ShareTarget {
     title: string;
     /** A public page to share instead when the server has not stored the link (offline, blocked storage). */
     fallbackPath?: string;
-    /** Ready-made messages to choose from (articles); each holds `{link}`. */
+    /** Ready-made messages to choose from (articles or wiki game pages); each holds `{link}`. */
     intros?: ShareIntro[];
-    /** Slug of the article, for the events about its messages. */
+    /** Slug or wiki key of the shared page, for the events about its messages. */
     article?: string;
 }
 
@@ -145,7 +145,7 @@ export async function sendIntro(player: PlayerApi, identity: ActiveIdentity, tar
         let copied = Boolean(await copying);
         // Offline: the page's address works at once. If it cannot be copied now, the first link still does once the server has it.
         if (url !== first) copied = (await copy(introText(intro, url))) || copied;
-        if (copied) void player.record({ kind: 'track', name: 'share_template_copy', props: { template: intro.no, article: target.article ?? null, channel, code, surface } });
+        if (copied) void player.record({ kind: 'track', name: 'share_template_copy', props: { template: intro.no, article: target.article ?? null, channel, code, surface, kind: target.kind } });
 
         if (channel === 'facebook') {
             const to = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;

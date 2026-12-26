@@ -35,6 +35,15 @@ export function wikiText(page: WikiPage, locale: LocaleCode): { lang: WikiLang; 
 /** The wiki page about one game, for its play page. */
 export const wikiOfGame = (gameId: string): WikiPage | undefined => WIKI.find((p) => p.category === 'games' && p.gameIds?.includes(gameId));
 
+/**
+ * A share link stores only `gameSlug`, so it is safe to resolve only when that
+ * game has exactly one game Wiki page. Never guess between two pages.
+ */
+export function wikiSharePage(gameId: string): WikiPage | undefined {
+    const pages = WIKI.filter((p) => p.category === 'games' && p.gameIds?.includes(gameId));
+    return pages.length === 1 ? pages[0] : undefined;
+}
+
 /** Days since 1970 in Vietnam. */
 const dayNumber = (now: Date): number => Math.floor((now.getTime() + 7 * 3_600_000) / 86_400_000);
 

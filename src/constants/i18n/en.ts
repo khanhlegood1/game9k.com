@@ -6910,6 +6910,8 @@ const en: Catalogue = {
         "Try again",
     "passport.menuSoon":
         "Opens {date}",
+    "edu.subject.history":
+        "History",
 };
 
 export default en;
