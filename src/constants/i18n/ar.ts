@@ -1519,6 +1519,8 @@ const ar: Catalogue = {
         "+{xp} XP",
     "result.streak":
         "سلسلة {days} أيام",
+    "result.continue":
+        "استمر في اللعب",
     "result.playAgain":
         "العب مجددًا",
     "result.challenge":

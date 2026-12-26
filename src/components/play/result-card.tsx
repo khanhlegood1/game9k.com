@@ -298,6 +298,14 @@ export function ResultCard(props: ResultCardProps) {
 
                 <div className={`${big ? 'mt-6' : 'mt-4'} flex flex-col gap-2`}>
                     <button
+                        type="button"
+                        data-testid="result-continue"
+                        onClick={props.onClose}
+                        className="w-full rounded-xl border border-border_detail px-4 py-2.5 font-semibold text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                    >
+                        {t('result.continue')}
+                    </button>
+                    <button
                         ref={playAgainRef}
                         type="button"
                         data-testid="result-play-again"

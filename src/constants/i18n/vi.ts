@@ -1521,6 +1521,8 @@ const vi = {
         "+{xp} XP",
     "result.streak":
         "Chuỗi {days} ngày",
+    "result.continue":
+        "Chơi tiếp",
     "result.playAgain":
         "Chơi lại",
     "result.challenge":
