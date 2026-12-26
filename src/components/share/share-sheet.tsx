@@ -149,7 +149,7 @@ export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; 
                                 setIntro(x);
                                 setNotice(null);
                                 rememberIntro(x.no);
-                                void player?.record({ kind: 'track', name: 'share_template_select', props: { template: x.no, article: target.article ?? null, surface } });
+                                void player?.record({ kind: 'track', name: 'share_template_select', props: { template: x.no, article: target.article ?? null, surface, kind: target.kind } });
                             }}
                             onCopy={() => void share('copy', true)}
                         />
@@ -169,7 +169,7 @@ export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; 
                             </div>
                         </div>
                         {intro ? null : told}
-                        {target.gameSlug ? <SendToFamily gameSlug={target.gameSlug} /> : null}
+                        {target.kind !== 'WIKI' && target.gameSlug ? <SendToFamily gameSlug={target.gameSlug} /> : null}
                     </div>
                 </div>
             </div>

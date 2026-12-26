@@ -67,11 +67,11 @@ export default async function Image({ params }: { params: Promise<{ code: string
     }
     const game = await shareGame(link);
     const copy = await shareCopy(link);
-    const score = link?.score !== null && link?.score !== undefined && link.kind !== 'GAME' ? link.score.toLocaleString('vi-VN') : null;
-    const headline = link?.kind === 'CHALLENGE' ? 'Bạn vượt được không?' : score ? 'điểm' : 'Chơi ngay, không cần cài đặt';
+    const score = link?.score !== null && link?.score !== undefined && link.kind !== 'GAME' && link.kind !== 'WIKI' ? link.score.toLocaleString('vi-VN') : null;
+    const headline = copy.wiki ? 'Đọc trên Wiki' : link?.kind === 'CHALLENGE' ? 'Bạn vượt được không?' : score ? 'điểm' : 'Chơi ngay, không cần cài đặt';
     const picture = game ? shareCover(game.image) : null;
     const cover = picture ? await loadImage(new URL(picture.url, await requestBase()).toString()) : null;
-    const name = copy.gameTitle ?? 'Hơn 1.970 game chọn lọc';
+    const name = copy.wiki ? copy.title : (copy.gameTitle ?? 'Hơn 1.970 game chọn lọc');
     // Every letter the card may show: the font is fetched with these only.
     const text = `GAME9K điểm Chơi ngay, không cần cài đặt ${name} ${score ?? ''} ${headline} ${link?.nickname ?? 'Bạn của bạn'} thách bạn 0123456789.`;
     const font = await loadFont(text);
@@ -87,7 +87,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
                         {link?.kind === 'CHALLENGE' ? (
                             <div style={{ display: 'flex', fontSize: 34, color: '#bfdbfe' }}>{`${link.nickname ?? 'Bạn của bạn'} thách bạn`}</div>
                         ) : null}
-                        <div style={{ display: 'flex', fontSize: copy.gameTitle && copy.gameTitle.length > 24 ? 52 : 64, lineHeight: 1.1, marginTop: 8 }}>
+                        <div style={{ display: 'flex', fontSize: name.length > 24 ? 52 : 64, lineHeight: 1.1, marginTop: 8 }}>
                             {name}
                         </div>
                         {score ? (

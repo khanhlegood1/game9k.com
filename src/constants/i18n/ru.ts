@@ -6910,6 +6910,8 @@ const ru: Catalogue = {
         "Повторить",
     "passport.menuSoon":
         "Откроется {date}",
+    "edu.subject.history":
+        "История",
 };
 
 export default ru;

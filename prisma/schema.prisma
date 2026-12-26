@@ -790,7 +790,7 @@ model DailyChallenge {
 
 model ShareLink {
   code            String    @id @db.VarChar(12)
-  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO | ORBIT | SEASON | IDEA | PASSPORT
+  kind            String    @db.VarChar(10) // GAME | WIKI | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO | ORBIT | SEASON | IDEA | PASSPORT
   creatorPlayerId String    @db.Uuid
   channel         String    @db.VarChar(10) // zalo | messenger | facebook | tiktok | copy | native | qr
   gameSlug        String?   @db.VarChar(64)

@@ -6910,6 +6910,8 @@ const ar: Catalogue = {
         "أعد المحاولة",
     "passport.menuSoon":
         "يُفتح في {date}",
+    "edu.subject.history":
+        "التاريخ",
 };
 
 export default ar;

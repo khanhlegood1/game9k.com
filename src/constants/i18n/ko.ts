@@ -6910,6 +6910,8 @@ const ko: Catalogue = {
         "다시 시도",
     "passport.menuSoon":
         "{date}에 열림",
+    "edu.subject.history":
+        "역사",
 };
 
 export default ko;

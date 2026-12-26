@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from '@/src/components/locale-link';
 import { CARD, FOCUS } from '@/src/components/news/news-bits';
 import { WarmLink } from '@/src/components/play/warm-link';
+import { ShareRow } from '@/src/components/news/share-row';
 import { MarkdownBody } from '@/src/components/wiki/markdown-body';
 import { WikiQuiz } from '@/src/components/wiki/wiki-quiz';
 import { COLUMNS, RandomButton, WikiCard, WikiFrame, iconOf } from '@/src/components/wiki/wiki-bits';
@@ -14,8 +15,9 @@ import { breadcrumbJsonLd } from '@/src/lib/seo/jsonld';
 import { langParam } from '@/src/lib/seo/meta';
 import { WIKI_COPY, wikiDay } from '@/src/lib/wiki/copy';
 import { wikiGames, wikiInfobox, type WikiGame } from '@/src/lib/wiki/games';
+import { wikiIntros } from '@/src/lib/wiki/intros';
 import { parseMarkdown, plain } from '@/src/lib/wiki/markdown';
-import { WIKI, WIKI_LOCALES, findWiki, readingMinutes, relatedWiki, wikiLang, wikiPath, wikiText } from '@/src/lib/wiki/pages';
+import { WIKI, WIKI_LOCALES, findWiki, readingMinutes, relatedWiki, wikiKey, wikiLang, wikiPath, wikiSharePage, wikiText } from '@/src/lib/wiki/pages';
 import { wikiJsonLd, wikiMetadata } from '@/src/lib/wiki/seo';
 import { linkTerms, termsFor } from '@/src/lib/wiki/terms';
 
@@ -69,6 +71,20 @@ export default async function WikiArticle({ params }: PageProps) {
     const contents = blocks.flatMap((b) => (b.kind === 'heading' && b.level === 2 ? [b] : []));
     const news = (page.newsSlugs ?? []).flatMap((slug) => findNews(slug) ?? []);
     const related = relatedWiki(page, 6);
+    // Only Khoa Game Wiki shares a game. WIKI has no score: GAME + score is
+    // reserved for a News article.
+    const shareGame = page.category === 'games' ? page.gameIds?.find((id) => wikiSharePage(id) === page) : undefined;
+    const share = shareGame
+        ? {
+              kind: 'WIKI' as const,
+              gameSlug: shareGame,
+              title: text.title,
+              text: text.summary,
+              fallbackPath: localePath(wikiPath(page), locale),
+              article: wikiKey(page),
+              intros: wikiIntros(page, lang),
+          }
+        : undefined;
     const play = (game: WikiGame, big: boolean) => (
         <WarmLink
             href={game.href}
@@ -112,6 +128,11 @@ export default async function WikiArticle({ params }: PageProps) {
                                     <p className="mt-2 text-[17px] text-color_text_sec">{text.summary}</p>
                                     <p className="mt-1.5 text-sm text-color_text_sec">{inner.minutes(readingMinutes(text))}</p>
                                     {page.category === 'games' && games[0] ? <div className="mt-4">{play(games[0], true)}</div> : null}
+                                    {share ? (
+                                        <div className="mt-4">
+                                            <ShareRow target={share} surface="wiki-top" />
+                                        </div>
+                                    ) : null}
                                 </div>
                             </div>
                         </header>
@@ -221,6 +242,11 @@ export default async function WikiArticle({ params }: PageProps) {
                         <RandomButton locale={locale} />
                     </aside>
                 </div>
+                {share ? (
+                    <div className={`${CARD} mt-4 p-4 sm:p-6`}>
+                        <ShareRow target={share} surface="wiki-end" />
+                    </div>
+                ) : null}
             </div>
         </WikiFrame>
     );

@@ -4,10 +4,11 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
+import { idFromSlug, playPath } from '../../src/data/play-path';
 import { PAGES } from '../../src/lib/wiki/all.generated';
 import { madeByFact } from '../../src/components/made-by/bits';
 import { MADE_BY_COPY } from '../../src/components/made-by/copy';
-import { inline, parseMarkdown, plain } from '../../src/lib/wiki/markdown';
+import { inline, parseMarkdown, plain, type Block } from '../../src/lib/wiki/markdown';
 import { WIKI, WIKI_CATEGORIES, dayPicks, findWiki, readingMinutes, relatedWiki, wikiIn, wikiKey, wikiOfGame, wikiPath, wikiText, wordOfDay } from '../../src/lib/wiki/pages';
 import { foldWiki, searchWiki } from '../../src/lib/wiki/search';
 import { wikiJsonLd, wikiMetadata } from '../../src/lib/wiki/seo';
@@ -76,6 +77,37 @@ test('related pages, articles of Chip and games are real', () => {
     }
     const games = wikiIn('games').map((p) => p.gameIds![0]);
     assert.equal(new Set(games).size, games.length, 'two wiki pages for one game');
+});
+
+test('the Game9K studio tables put a real play button between Game and the reason', () => {
+    const page: WikiPage | undefined = findWiki('studios', 'game9k');
+    assert.ok(page);
+    for (const lang of ['vi', 'en'] as const) {
+        const text: WikiText | undefined = page.text[lang];
+        if (!text) continue;
+        const tables: Extract<Block, { kind: 'table' }>[] = parseMarkdown(text.body).flatMap((block): Extract<Block, { kind: 'table' }>[] => (block.kind === 'table' ? [block] : []));
+        assert.equal(tables.length, 4, `${lang}: four game tables`);
+        const play = lang === 'vi' ? 'Chơi ngay' : 'Play now';
+        const reason = lang === 'vi' ? 'Lý do' : 'Reason';
+        for (const table of tables) {
+            assert.deepEqual(table.head.map(plain), ['Game', play, reason], `${lang}: column order`);
+            assert.equal(table.align.length, 3, `${lang}: three columns`);
+            assert.ok(table.rows.length > 0, `${lang}: rows`);
+            for (const row of table.rows) {
+                assert.equal(row.length, 3, `${lang}: every row has a play cell`);
+                assert.ok(plain(row[0]) && plain(row[2]), `${lang}: game and reason stay filled`);
+                assert.equal(plain(row[1]), play, `${lang}: localized button label`);
+                const link = row[1][0];
+                assert.ok(link, `${lang}: play cell is not empty`);
+                if (link.kind !== 'link' || link.external) assert.fail(`${lang}: play cell must be an internal link`);
+                const match = /^\/play\/([a-z0-9-]+)$/.exec(link.href);
+                assert.ok(match, `${lang}: ${link.href}`);
+                const id = idFromSlug(match[1]);
+                assert.equal(playPath(id), link.href, `${lang}: public play address`);
+                assert.ok(getPlayComboGame(id), `${lang}: no catalogue game at ${link.href}`);
+            }
+        }
+    }
 });
 
 test('science pages name their sources; nobody signs a review by hand', () => {

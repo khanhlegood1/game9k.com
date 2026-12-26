@@ -4,6 +4,7 @@ import { findGame } from '@/src/lib/catalog/studio';
 import type { ShareView } from './server';
 import { newsPath, sharedNews } from '@/src/lib/news/articles';
 import { SEASON_PATH } from '@/src/lib/love-season/campaign';
+import { wikiPath, wikiSharePage, wikiText } from '@/src/lib/wiki/pages';
 
 /** Absolute base URL of this request, for Open Graph tags on custom domains. */
 export async function requestBase(): Promise<URL> {
@@ -22,10 +23,19 @@ export async function shareGame(link: Pick<ShareView, 'gameSlug'> | null): Promi
     return link?.gameSlug ? ((await findGame(link.gameSlug)) ?? null) : null;
 }
 
-export async function shareCopy(link: ShareView | null): Promise<{ title: string; description: string; gameTitle: string | null }> {
+export async function shareCopy(link: ShareView | null): Promise<{ title: string; description: string; gameTitle: string | null; wiki?: true }> {
     // An article of Bài Viết từ Chip: its own title and summary.
     const news = sharedNews(link);
     if (news) return { title: news.vi.title, description: news.vi.dek, gameTitle: null };
+    // A Wiki link keeps the game's picture, but its card and landing page name
+    // the wiki page rather than pretending to be a play or News link.
+    if (link?.kind === 'WIKI') {
+        const wiki = (link.score === null || link.score === undefined) && link.gameSlug ? wikiSharePage(link.gameSlug) : undefined;
+        if (!wiki) return { title: 'Game9K Wiki', description: 'Khoa Game Wiki của Game9K.', gameTitle: null, wiki: true };
+        const { text } = wikiText(wiki, 'vi');
+        const game = await shareGame(link);
+        return { title: text.title, description: text.summary, gameTitle: game?.title ?? null, wiki: true };
+    }
     const game = await shareGame(link);
     const name = link?.nickname ?? 'Bạn của bạn';
     const score = link?.score === null || link?.score === undefined ? null : link.score.toLocaleString('vi-VN');
@@ -44,6 +54,10 @@ export async function shareCopy(link: ShareView | null): Promise<{ title: string
 /** Where a share link leads once the visit is recorded. */
 export function shareTarget(link: (Pick<ShareView, 'kind' | 'code' | 'gameSlug'> & Partial<Pick<ShareView, 'score'>>) | null): string {
     if (!link) return '/';
+    if (link.kind === 'WIKI') {
+        const page = (link.score === null || link.score === undefined) && link.gameSlug ? wikiSharePage(link.gameSlug) : undefined;
+        return page ? wikiPath(page) : '/';
+    }
     const news = sharedNews({ kind: link.kind, score: link.score ?? null });
     if (news) return newsPath(news.slug);
     if (link.kind === 'CHALLENGE') return `/c/${link.code}`;

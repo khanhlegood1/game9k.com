@@ -58,6 +58,7 @@ const templateRows = (since: string) => prisma.$queryRaw<Array<{ no: string; cop
       FROM (SELECT e."props"->>'template' AS no, e."props"->>'code' AS code, count(*) AS copies
               FROM "TrackEvent" e
              WHERE e."name" = 'share_template_copy' AND e."day" >= ${since}::date AND e."props"->>'template' = ANY(${TEMPLATES.map(String)}::text[])
+               AND coalesce(e."props"->>'kind', 'GAME') = 'GAME'
              GROUP BY 1, 2) x
       LEFT JOIN "ShareLink" l ON l."code" = x.code
      GROUP BY x.no`;

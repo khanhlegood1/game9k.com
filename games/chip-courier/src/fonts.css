@@ -1,4 +1,4 @@
-/* Font tự host, chỉ woff2, chỉ phần chữ Latin và tiếng Việt (SIL Open Font License 1.1, xem src/fonts/*-OFL.txt). */
+/* Font tự host, chỉ woff2, chỉ phần chữ Latin và tiếng Việt. Giấy phép đầy đủ: fonts/licenses.txt; bản nguồn: src/fonts/*-OFL.txt. */
 @font-face {
   font-family: 'Baloo 2';
   font-style: normal;

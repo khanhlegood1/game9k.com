@@ -6912,6 +6912,8 @@ const vi = {
         "Thử lại",
     "passport.menuSoon":
         "Mở ngày {date}",
+    "edu.subject.history":
+        "Lịch sử",
 };
 
 export type TranslationKey = keyof typeof vi;

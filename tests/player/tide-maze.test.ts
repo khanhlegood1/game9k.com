@@ -6,6 +6,7 @@ import { gzipSync } from 'node:zlib';
 import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames } from '../../src/data/own-games';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
+import { EDUCATION_GAMES } from '../../src/data/education';
 
 // Chip Và Con Nước: a maze the tide redraws. docs/nghiep-vu/130-g-chip-me-cung.md
 const read = (f: string) => readFileSync(f, 'utf8');
@@ -30,6 +31,7 @@ test('the game is in the catalogue with its files, cover, skills, controls and c
     for (const f of [...FILES, DIR + 'chip.svg', DOC, SOURCES, 'public/g/covers/tide-maze.png', 'public/g/covers/tide-maze.webp', 'public/g/covers/tide-maze-320.webp']) assert.ok(existsSync(f), f);
     assert.ok(statSync('public/g/covers/tide-maze.png').size < 90_000, 'cover too heavy for a card');
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['LOGIC', 'REFLEX']); assert.ok(OWN_GAME_PLAY[ID].controls.includes('touch')); assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(ID), false);
+    assert.ok(EDUCATION_GAMES.biology.includes(ID), 'the mangrove ecosystem and its living things belong under biology');
     assert.match(read('prisma/migrations/20270202090000_own_game_tide_maze/migration.sql'), /\('g9k-tide-maze', 'SHELF', 'ALL', 'LOGIC', 'REFLEX', 'DESC', true\)/);
 });
 

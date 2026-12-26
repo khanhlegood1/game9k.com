@@ -20,7 +20,7 @@ Lập ngày 20/12/2026. Nhánh `claude/chip-courier`. Chủ dự án yêu cầu 
 
 Luật vẫn giữ nguyên dù mã là của chủ dự án: không vòng quay hay quay thưởng, không gọi mạng ra ngoài, không tài sản không rõ giấy phép (test `tests/player/chip-courier.test.ts` chặn).
 
-Ghi nguồn được giữ ở ba chỗ: chú thích đầu `index.html`, `public/g/chip-courier/licenses.txt` (kèm giấy phép đầy đủ của three.js, Preact, Baloo 2, Plus Jakarta Sans) và tài liệu này.
+Ghi nguồn được giữ ở chú thích đầu `index.html`, `public/g/chip-courier/licenses.txt` (giấy phép của three.js, Preact và bản sao giấy phép font), cùng `public/g/chip-courier/fonts/licenses.txt` — tệp LICENSE đầy đủ nằm cùng thư mục với sáu WOFF2. Bản build lấy tệp này từ `games/chip-courier/public/fonts/licenses.txt`; tài liệu nguồn của từng font vẫn ở `games/chip-courier/src/fonts/*-OFL.txt`, và nguồn game được ghi trong tài liệu này.
 
 ## 1. Vì sao làm game này (cổng 1)
 

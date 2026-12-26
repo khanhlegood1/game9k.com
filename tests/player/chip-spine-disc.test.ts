@@ -42,7 +42,7 @@ test('the game is in the catalogue with its files, cover, skill, subject, contro
 
 test('the SDK loads first; the licence of the fonts is there; one language with everything is far under 1 MB', () => {
     const scripts = [...read(FILES[0]).matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]), fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
-    assert.equal(scripts[0], '../g9k.js'); assert.equal(fonts.length, 6); assert.match(read(FILES[0]), /SIL Open Font License/); assert.match(read('public/g/chip-courier/licenses.txt'), /Baloo 2 - SIL Open Font License 1\.1/); assert.match(read(DOC), /SIL OFL 1\.1/);
+    assert.equal(scripts[0], '../g9k.js'); assert.equal(fonts.length, 6); assert.match(read(FILES[0]), /SIL Open Font License/); assert.match(read('public/g/chip-courier/fonts/licenses.txt'), /Baloo 2 Project Authors/); assert.match(read(DOC), /SIL OFL 1\.1/);
     const gz = ['index.html', 'game.css', '../shell.css', '../chip-kit.js', 'locales/hi.js', ...scripts, ...fonts].map((f) => gzipSync(readFileSync(DIR + f)).length).reduce((a, b) => a + b, 0);
     assert.ok(gz < 150_000, `${gz} bytes gzip`);
 });

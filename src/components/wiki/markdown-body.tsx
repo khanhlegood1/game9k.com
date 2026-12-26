@@ -1,12 +1,16 @@
 /** Draws a wiki page's Markdown (src/lib/wiki/markdown.ts) on the server: no Markdown code reaches the browser. */
 import type { ReactNode } from 'react';
 import Link from '@/src/components/locale-link';
+import { idFromSlug } from '@/src/data/play-path';
 import { WIKI_COPY } from '@/src/lib/wiki/copy';
+import { plain } from '@/src/lib/wiki/markdown';
 import type { Block, Inline, ListBlock } from '@/src/lib/wiki/markdown';
 import type { WikiLang } from '@/src/lib/wiki/types';
 import { TermCard } from './term-card';
 
 const LINK = 'font-medium text-color_accent underline underline-offset-4 hover:no-underline';
+const PLAY_BUTTON = 'inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-color_accent px-3 py-2 text-sm font-bold text-white transition hover:brightness-110 dark:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
+const PLAY_HREF = /^\/play\/([^/?#]+)/;
 const ALIGN = { left: 'text-left', center: 'text-center', right: 'text-right' };
 
 function Spans({ spans, lang }: { spans: Inline[]; lang: WikiLang }): ReactNode {
@@ -30,6 +34,24 @@ function Spans({ spans, lang }: { spans: Inline[]; lang: WikiLang }): ReactNode 
                 );
         }
     });
+}
+
+/** A Markdown play link in a table is navigation, so draw it as the same kind of button as the game cards. */
+function CellContent({ cell, row, lang }: { cell: Inline[]; row: Inline[][]; lang: WikiLang }): ReactNode {
+    const link = cell.length === 1 ? cell[0] : undefined;
+    if (link?.kind !== 'link' || link.external || !PLAY_HREF.test(link.href)) return <Spans spans={cell} lang={lang} />;
+    const id = PLAY_HREF.exec(link.href)?.[1];
+    return (
+        <Link
+            href={link.href}
+            data-wiki-play={id ? idFromSlug(id) : undefined}
+            aria-label={WIKI_COPY[lang].playGame(plain(row[0] ?? []))}
+            className={PLAY_BUTTON}
+        >
+            <span aria-hidden="true">▶</span>
+            {plain(link.children)}
+        </Link>
+    );
 }
 
 function List({ list, lang }: { list: ListBlock; lang: WikiLang }) {
@@ -76,7 +98,7 @@ export function MarkdownBody({ blocks, lang }: { blocks: Block[]; lang: WikiLang
                                     <tbody>
                                         {b.rows.map((row, r) => (
                                             <tr key={r} className="border-t border-border_detail align-top">
-                                                {row.map((cell, c) => <td key={c} className={`px-3 py-2 ${ALIGN[b.align[c]]}`}><Spans spans={cell} lang={lang} /></td>)}
+                                                {row.map((cell, c) => <td key={c} className={`px-3 py-2 ${ALIGN[b.align[c]]}`}><CellContent cell={cell} row={row} lang={lang} /></td>)}
                                             </tr>
                                         ))}
                                     </tbody>

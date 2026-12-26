@@ -130,7 +130,7 @@ test('no outside fonts: CJK, Devanagari and Arabic fall back to system fonts', (
     const fonts = readFileSync(`${SRC}/fonts.css`, 'utf8');
     assert.doesNotMatch(fonts, /https?:|local\(/);
     assert.deepEqual(
-        readdirSync(`${OUT}/fonts`).filter((f) => !/latin|vietnamese/.test(f)),
+        readdirSync(`${OUT}/fonts`).filter((f) => f.endsWith('.woff2') && !/latin|vietnamese/.test(f)),
         [],
         'only Latin and Vietnamese subsets are shipped',
     );

@@ -7,6 +7,7 @@ Ngày: 24/12/2026. Trạng thái: chủ dự án đã duyệt, game vào main b�
 | Mã game | `g9k-chip-family-tree-18`, chơi ở `/play/g9k-chip-family-tree-18`, file ở `public/g/chip-family-tree-18/` |
 | Tên | Chủ dự án đặt ngày 24/12/2026. Đủ 12 ngôn ngữ |
 | Thể loại | Nhớ và xếp tên các đời lên cây gia đình |
+| Môn | Lịch sử |
 | Kỹ năng | MEMORY, phụ LOGIC |
 | Mã và hình | Viết mới, vẽ mới bằng code. Mặt Chip là hình chuẩn của Game9K. Font SIL OFL 1.1 |
 
@@ -72,5 +73,5 @@ Chữ giao diện đủ 12 ngôn ngữ ở `text.js`. Tên các đời giữ ti�
 - Bản lưu qua `G9K.load` và `G9K.save`: `{ v, stars, best, plays, met }`. Có "Chơi lại từ đầu" kèm hỏi lại, giữ kỷ lục và sổ. Lượt đang chơi dở không lưu.
 - Mở chặng hay leo cây là `round_start`; xong là `round_end` có điểm; bỏ giữa chừng là `round_end` không điểm.
 - Phím: mũi tên đi trên cây, Enter chọn, 1 đến 4 chọn đáp án, Esc quay về.
-- Chưa nằm trong trang Game giáo dục, vì chưa có môn nào hợp (môn Ngôn ngữ ở đó là tiếng Anh).
+- Nằm trong trang Game giáo dục ở môn Lịch sử, cùng Đoàn Tàu Thời Gian. Game dạy tên gọi gia phả, cách gọi theo vùng và chữ Hán; không đưa vào môn Ngoại ngữ vốn dành cho tiếng Anh.
 - Migration `20270129090000_own_game_chip_family_tree_18`: một dòng `GameCuration`.
