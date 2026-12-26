@@ -1,4 +1,5 @@
 import type { NewsArticle } from '@/src/lib/news/types';
+import { GAME_QUIZZES } from '@/src/data/quiz/games';
 
 const article: NewsArticle = {
     game: 'g9k-chip-garden-design',
@@ -62,6 +63,7 @@ const article: NewsArticle = {
             subject: 'Sinh học',
         },
         note: 'Mức nắng, ngập, mặn và công là thang của game. Trước khi trồng thật, hãy hỏi người lớn và cán bộ nông nghiệp ở địa phương.',
+        quiz: GAME_QUIZZES['g9k-chip-garden-design'].vi,
     },
     en: {
         title: 'Chip Designs a Garden: grow 19 plants through three seasons',
@@ -100,6 +102,7 @@ const article: NewsArticle = {
             subject: 'biology',
         },
         note: 'Light, flooding, salinity and work are game levels. Before planting for real, ask an adult and your local agricultural officer.',
+        quiz: GAME_QUIZZES['g9k-chip-garden-design'].en,
     },
     cards: {
         zh: '在五块地块上种植 19 种植物和园艺工具，体验雨季、旱季和热季的变化。',

@@ -7,6 +7,8 @@ import { Navbar } from '@/src/components/navbar/navbar';
 import { CARD, FOCUS, NewsCard, PlayButton } from '@/src/components/news/news-bits';
 import { ShareRow } from '@/src/components/news/share-row';
 import { NewsComments } from '@/src/components/news-comments/news-comments';
+import { WikiQuiz } from '@/src/components/wiki/wiki-quiz';
+import { WIKI_COPY } from '@/src/lib/wiki/copy';
 import { serverT } from '@/src/lib/i18n/server-t';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { NEWS, findNews, newsCover, newsPath, newsShots, relatedNews } from '@/src/lib/news/articles';
@@ -210,6 +212,8 @@ export default async function NewsArticlePage({ params }: PageProps) {
                                 {text.note ? <p className="mt-3 border-t border-border_detail pt-3 text-sm text-color_text_sec">{text.note}</p> : null}
                             </Block>
                         </div>
+
+                        {text.quiz?.length ? <WikiQuiz questions={text.quiz} copy={WIKI_COPY[lang].quiz} /> : null}
 
                         <section className={`${CARD} flex min-w-0 items-center gap-4 p-4 sm:p-5`}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}

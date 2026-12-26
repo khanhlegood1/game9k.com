@@ -1,4 +1,5 @@
 import type { LocaleCode } from '@/src/constants/locales';
+import type { WikiQuestion } from '@/src/lib/wiki/types';
 
 export const NEWS_TOPICS = ['chip', 'body', 'puzzle', 'plants', 'chemistry', 'microbes', 'arcade'] as const;
 export type NewsTopic = (typeof NEWS_TOPICS)[number];
@@ -38,6 +39,8 @@ export interface NewsText {
     share?: NewsShareText;
     /** A plain note under the facts (not medical advice, grown-ups only…). */
     note?: string;
+    /** "Chip đố bạn" questions shown after the reading (doc 118); none for most articles. */
+    quiz?: WikiQuestion[];
     /** Section names other than the usual ones, for an article that is not a guide. */
     heads?: { steps: string; tips: string; facts: string };
 }
