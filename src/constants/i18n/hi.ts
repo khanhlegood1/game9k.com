@@ -1519,6 +1519,8 @@ const hi: Catalogue = {
         "+{xp} XP",
     "result.streak":
         "{days} दिन की लगातार श्रृंखला",
+    "result.continue":
+        "खेल जारी रखें",
     "result.playAgain":
         "फिर से खेलें",
     "result.challenge":

@@ -1519,6 +1519,8 @@ const it: Catalogue = {
         "+{xp} XP",
     "result.streak":
         "Serie di {days} giorni",
+    "result.continue":
+        "Continua a giocare",
     "result.playAgain":
         "Gioca ancora",
     "result.challenge":

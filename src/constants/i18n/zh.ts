@@ -1519,6 +1519,8 @@ const zh: Catalogue = {
         "+{xp} XP",
     "result.streak":
         "连续 {days} 天",
+    "result.continue":
+        "继续玩",
     "result.playAgain":
         "再玩一次",
     "result.challenge":

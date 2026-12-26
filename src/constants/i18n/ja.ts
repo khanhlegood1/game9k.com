@@ -1519,6 +1519,8 @@ const ja: Catalogue = {
         "+{xp} XP",
     "result.streak":
         "{days}日連続",
+    "result.continue":
+        "プレイを続ける",
     "result.playAgain":
         "もう一度",
     "result.challenge":

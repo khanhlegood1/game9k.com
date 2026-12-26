@@ -1519,6 +1519,8 @@ const ru: Catalogue = {
         "+{xp} XP",
     "result.streak":
         "Серия: {days} дн.",
+    "result.continue":
+        "Продолжить играть",
     "result.playAgain":
         "Сыграть ещё",
     "result.challenge":

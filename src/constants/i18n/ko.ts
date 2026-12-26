@@ -1519,6 +1519,8 @@ const ko: Catalogue = {
         "+{xp} XP",
     "result.streak":
         "{days}일 연속",
+    "result.continue":
+        "계속하기",
     "result.playAgain":
         "다시 하기",
     "result.challenge":
