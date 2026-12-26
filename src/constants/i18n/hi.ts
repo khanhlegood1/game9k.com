@@ -6590,6 +6590,20 @@ const hi: Catalogue = {
         "Chip के लेख",
     "nav.chip.holidayCard":
         "क्रिसमस कार्ड",
+    "nav.chip.quiz":
+        "Chip आपको चुनौती देता है",
+    "seo.chipQuiz.title":
+        "Chip आपको चुनौती देता है — Game9K 24/7 पहेलियाँ",
+    "seo.chipQuiz.description":
+        "रोज़ Game9K के hand-made गेमों से \"Chip आपको चुनौती देता है\" पहेलियाँ निरंक चुनकर मिलती हैं। कोई मार्क नहीं, बार-बार खेलें।",
+    "chipQuiz.lead":
+        "प्रतिदिन Chip एक गेम निरंक चुनकर आपसे उसमें तीन प्रश्न पूछता है। दिन भर सबको वही प्रश्न दिखते हैं; हल करने के बाद फिर खेल सकते हैं।",
+    "chipQuiz.ofGame":
+        "आज के गेम की पहेलियाँ",
+    "chipQuiz.play":
+        "गेम खेलें",
+    "chipQuiz.empty":
+        "इस दिन \"Chip आपको चुनौती देता है\" पहेली नहीं है। किसी अन्य दिन आएँ।",
     "seo.chipHolidayCard.title":
         "Chip का क्रिसमस कार्ड",
     "seo.chipHolidayCard.description":

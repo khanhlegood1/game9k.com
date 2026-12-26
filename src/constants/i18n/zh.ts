@@ -6590,6 +6590,20 @@ const zh: Catalogue = {
         "Chip 的文章",
     "nav.chip.holidayCard":
         "圣诞贺卡",
+    "nav.chip.quiz":
+        "Chip 考考你",
+    "seo.chipQuiz.title":
+        "Chip 考考你 — Game9K 24/7 问答",
+    "seo.chipQuiz.description":
+        "每天从 Game9K 手工编写的游戏中随机抽取一组「Chip 考考你」问答。不计分，想玩多少次就玩多少次。",
+    "chipQuiz.lead":
+        "每天，Chip 随机选一款游戏，并就此向你提出三个问题。一整天所有人看到的都是同一组问答，解完之后可以再玩。",
+    "chipQuiz.ofGame":
+        "今日游戏的问答",
+    "chipQuiz.play":
+        "玩游戏",
+    "chipQuiz.empty":
+        "这一天没有「Chip 考考你」问答。请改日再来。",
     "seo.chipHolidayCard.title":
         "Chip 的圣诞贺卡",
     "seo.chipHolidayCard.description":

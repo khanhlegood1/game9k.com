@@ -6590,6 +6590,20 @@ const ar: Catalogue = {
         "مقالات Chip",
     "nav.chip.holidayCard":
         "بطاقة عيد الميلاد",
+    "nav.chip.quiz":
+        "Chip يتحدّاك",
+    "seo.chipQuiz.title":
+        "Chip يتحدّاك — ألغاز Game9K على مدار الساعة",
+    "seo.chipQuiz.description":
+        "يوميًا يتم اختيار مجموعة ألغاز \"Chip يتحدّاك\" عشوائيًا من ألعاب Game9K المكتوبة يدويًا. لا توجد درجات، ويمكنك اللعب مرارًا وتكرارًا.",
+    "chipQuiz.lead":
+        "كل يوم، يختار Chip لعبة عشوائيًا ويتحدّاك بثلاثة أسئلة عنها. يرى الجميع نفس الألغاز طوال اليوم، ويمكنك اللعب مرارًا بعد حلها.",
+    "chipQuiz.ofGame":
+        "ألغاز اليوم من اللعبة",
+    "chipQuiz.play":
+        "العب اللعبة",
+    "chipQuiz.empty":
+        "لا توجد ألغاز \"Chip يتحدّاك\" لهذا اليوم. عُد في يوم آخر.",
     "seo.chipHolidayCard.title":
         "بطاقة عيد الميلاد من Chip",
     "seo.chipHolidayCard.description":

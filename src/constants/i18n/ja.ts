@@ -6590,6 +6590,20 @@ const ja: Catalogue = {
         "Chipの記事",
     "nav.chip.holidayCard":
         "クリスマスカード",
+    "nav.chip.quiz":
+        "Chipが挑戦",
+    "seo.chipQuiz.title":
+        "Chipが挑戦 — Game9Kの24/7クイズ",
+    "seo.chipQuiz.description":
+        "毎日、Game9Kの手作りのゲームから「Chipが挑戦」のクイズセットがランダムに選ばれます。点数はなし、何度でも遊べます。",
+    "chipQuiz.lead":
+        "毎日、Chipがランダムに1つのゲームを選び、それについて3つの質問を出します。一日中誰でも同じクイズを表示し、解いたらまた遊べます。",
+    "chipQuiz.ofGame":
+        "今日のゲームのクイズ",
+    "chipQuiz.play":
+        "ゲームを遊ぶ",
+    "chipQuiz.empty":
+        "この日の「Chipが挑戦」のクイズはありません。別の日に再来してください。",
     "seo.chipHolidayCard.title":
         "Chipのクリスマスカード",
     "seo.chipHolidayCard.description":

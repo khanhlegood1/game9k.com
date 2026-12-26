@@ -6590,6 +6590,20 @@ const fr: Catalogue = {
         "Articles de Chip",
     "nav.chip.holidayCard":
         "Carte de Noël",
+    "nav.chip.quiz":
+        "Chip vous défie",
+    "seo.chipQuiz.title":
+        "Chip vous défie — quizzes Game9K 24 h/24, 7 j/7",
+    "seo.chipQuiz.description":
+        "Chaque jour, un jeu de questions « Chip vous défie » est choisi au hasard parmi les jeux écrits à la main de Game9K. Pas de score, rejouez autant de fois que vous voulez.",
+    "chipQuiz.lead":
+        "Chaque jour, Chip choisit un jeu au hasard et vous pose trois questions dessus. Tout le monde voit les mêmes questions pendant la journée ; une fois résolues, vous pouvez rejouer.",
+    "chipQuiz.ofGame":
+        "Les questions du jour du jeu",
+    "chipQuiz.play":
+        "Jouer au jeu",
+    "chipQuiz.empty":
+        "Pas de questions « Chip vous défie » pour ce jour. Revenez un autre jour.",
     "seo.chipHolidayCard.title":
         "La carte de Noël de Chip",
     "seo.chipHolidayCard.description":

@@ -6590,6 +6590,20 @@ const it: Catalogue = {
         "Articoli di Chip",
     "nav.chip.holidayCard":
         "Cartolina di Natale",
+    "nav.chip.quiz":
+        "Chip ti sfida",
+    "seo.chipQuiz.title":
+        "Chip ti sfida — quiz Game9K 24/7",
+    "seo.chipQuiz.description":
+        "Ogni giorno viene scelta a caso una serie di domande di \"Chip ti sfida\" dai giochi scritti a mano di Game9K. Nessun punteggio, giochi tante volte quante vuoi.",
+    "chipQuiz.lead":
+        "Ogni giorno, Chip sceglie a caso un gioco e ti fa tre domande su di esso. Durante la giornata tutti vedono le stesse domande; dopo averle risolte puoi giocare di nuovo.",
+    "chipQuiz.ofGame":
+        "Le domande del gioco di oggi",
+    "chipQuiz.play":
+        "Gioca al gioco",
+    "chipQuiz.empty":
+        "Nessuna domanda di \"Chip ti sfida\" per questo giorno. Torna un altro giorno.",
     "seo.chipHolidayCard.title":
         "La cartolina di Natale di Chip",
     "seo.chipHolidayCard.description":
