@@ -6592,10 +6592,24 @@ const vi = {
         "Bài Viết từ Chip",
     "nav.chip.holidayCard":
         "Thiệp Giáng sinh",
+    "nav.chip.quiz":
+        "Chip đố bạn",
     "seo.chipHolidayCard.title":
         "Thiệp Giáng sinh của Chip",
     "seo.chipHolidayCard.description":
         "Thiệp Giáng sinh 3D của Chip: chọn cảnh, chọn lời chúc soạn sẵn, làm thiệp và gửi link cho bạn bè. Người nhận mở đúng thiệp đó, không cần tài khoản.",
+    "seo.chipQuiz.title":
+        "Chip đố bạn — câu đố 24/7 của Game9K",
+    "seo.chipQuiz.description":
+        "Mỗi ngày một bộ câu đố \"Chip đố bạn\" được chọn ngẫu nhiên từ các game tự code của Game9K. Không chấm điểm, chơi lại bao nhiêu lần cũng được.",
+    "chipQuiz.lead":
+        "Mỗi ngày, Chip chọn ngẫu nhiên một game và đố bạn ba câu về nó. Cả ngày hôm nay ai vào cũng thấy cùng một bộ câu đố; giải xong có thể chơi lại.",
+    "chipQuiz.ofGame":
+        "Câu đố hôm nay từ game",
+    "chipQuiz.play":
+        "Chơi game",
+    "chipQuiz.empty":
+        "Chưa có câu đố \"Chip đố bạn\" nào trong ngày. Quay lại ngày hôm sau.",
     "seo.news.title":
         "Bài Viết từ Chip: hướng dẫn và mẹo chơi game",
     "seo.news.description":

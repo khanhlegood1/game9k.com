@@ -6590,10 +6590,24 @@ const en: Catalogue = {
         "News",
     "nav.chip.holidayCard":
         "Christmas card",
+    "nav.chip.quiz":
+        "Chip asks you",
     "seo.chipHolidayCard.title":
         "Chip's Christmas card",
     "seo.chipHolidayCard.description":
         "Chip's 3D Christmas card: pick a scene, choose a ready-made greeting, make the card and send its link to a friend. They open exactly that card, no account needed.",
+    "seo.chipQuiz.title":
+        "Chip asks you — the 24/7 quiz of Game9K",
+    "seo.chipQuiz.description":
+        "Each day one \"Chip asks you\" quiz is picked at random from Game9K's own-code games. No grades, and you can play it again as often as you like.",
+    "chipQuiz.lead":
+        "Each day, Chip picks a game at random and asks you three questions about it. Everyone who opens it today sees the same set; once solved, you can play it again.",
+    "chipQuiz.ofGame":
+        "Today's quiz from the game",
+    "chipQuiz.play":
+        "Play the game",
+    "chipQuiz.empty":
+        "No \"Chip asks you\" quiz today. Come back tomorrow.",
     "seo.news.title":
         "News: game guides and tips from Chip",
     "seo.news.description":

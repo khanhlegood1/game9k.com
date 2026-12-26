@@ -15,6 +15,7 @@ export const CHIP_PAGES = [
     { href: '/chip/station', label: 'nav.chip.station', icon: '🚀' },
     { href: '/chip/family', label: 'nav.chip.family', icon: '🌳' },
     { href: '/chip/holiday-card', label: 'nav.chip.holidayCard', icon: '🎄' },
+    { href: '/chip/quiz', label: 'nav.chip.quiz', icon: '❓' },
 ] as const;
 
 export type ChipPageHref = (typeof CHIP_PAGES)[number]['href'];

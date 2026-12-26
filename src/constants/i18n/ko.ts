@@ -6590,6 +6590,20 @@ const ko: Catalogue = {
         "Chip의 글",
     "nav.chip.holidayCard":
         "크리스마스 카드",
+    "nav.chip.quiz":
+        "Chip이 도전",
+    "seo.chipQuiz.title":
+        "Chip이 도전 — Game9K 24/7 퀴즈",
+    "seo.chipQuiz.description":
+        "매일 Game9K의 손으로 만든 게임 중에서 \"Chip이 도전\" 퀴즈 세트를 무작위로 뽑습니다. 점수는 없고, 원하는 만큼 여러 번 플레이할 수 있습니다.",
+    "chipQuiz.lead":
+        "매일 Chip이 무작위로 하나의 게임을 고르고, 그 게임에 대해 세 가지 질문을 던집니다. 하루 종일 모두가 같은 퀴즈를 보며, 풀고 나서 다시 플레이할 수 있습니다.",
+    "chipQuiz.ofGame":
+        "오늘의 게임 퀴즈",
+    "chipQuiz.play":
+        "게임 플레이",
+    "chipQuiz.empty":
+        "이날의 \"Chip이 도전\" 퀴즈가 없습니다. 다른 날에 다시 오세요.",
     "seo.chipHolidayCard.title":
         "Chip의 크리스마스 카드",
     "seo.chipHolidayCard.description":
