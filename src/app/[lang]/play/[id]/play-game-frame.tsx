@@ -70,6 +70,11 @@ const BoardPanel = dynamic(() => import('@/src/components/leaderboard/board-pane
     ssr: false,
     loading: () => <div className="min-h-64 rounded-xl bg-color_sec" aria-hidden />,
 });
+// "Chip đố bạn" (doc 118): the game's quiz in the facts column, only for games that have one.
+const GameQuiz = dynamic(() => import('@/src/components/play/game-quiz').then((m) => m.GameQuiz), {
+    ssr: false,
+    loading: () => null,
+});
 // EMB-1: in place of a tracking player for an under-18 (src/lib/catalog/minor-blocked.ts).
 const KidBlocked = dynamic(() => import('@/src/components/play/kid-blocked'), {
     ssr: false,
@@ -128,6 +133,8 @@ function titleSizeClass(title: string): string {
 export default function PlayGameFrame({ game, own, ownControls = null, suggestions, more = [], credit, age, board = null, notes = null, guide = null, education = null, news = null }: { game: PlayComboGame; /** One of Game9K's own games. */ own: boolean; /** Its controls (OWN_GAME_PLAY): looked up on the server, so the page does not carry the list of every game. */ ownControls?: Control[] | null; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode; /** Doc 94: Chip and the link to the game's guide, server-rendered, under the frame. */ guide?: React.ReactNode; /** "Game giáo dục", server-rendered: in the side column on laptops, under "Game giống thế này" on phones. */ education?: React.ReactNode; /** "Bài khác của Chip" with this game's guide first, above the footer. */ news?: React.ReactNode }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
+    // "Chip đố bạn" is written in vi and en; the other languages read the English one.
+    const quizLang = locale === 'vi' ? 'vi' : 'en';
     const player = useOptionalPlayer();
     const [state, setState] = useState<'loading' | 'ready'>('loading');
     const [slow, setSlow] = useState(false);
@@ -611,6 +618,7 @@ export default function PlayGameFrame({ game, own, ownControls = null, suggestio
                             </div>
                         </div>
                         <div className="hidden lg:block">{education}</div>
+                        <GameQuiz gameId={game.id} lang={quizLang} />
                     </aside>
 
                     {/* Player + reviews */}
